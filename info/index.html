@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Affaire Null : le jeu d'informatique</title>
+<meta name="description" content="Jeu de révision pour un cours d'algorithmique et pensée computationnelle : 13 dossiers, film, leçons à schémas animés, défis, annales et mini-vidéos en pixels.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Affaire Null"><meta name="robots" content="noindex"><meta name="theme-color" content="#8fd3ff">
+<style>
+@font-face{font-family:"Lilita One";src:url(lil.woff2);font-display:swap}@font-face{font-family:Figtree;src:url(fig.woff2);font-weight:300 900;font-display:swap}@font-face{font-family:Mono;src:url(mono.woff2);font-weight:400 800;font-display:swap}@font-face{font-family:VT;src:url(vt.woff2);font-display:block}.mo,svg .mo{font-family:Mono,ui-monospace,Menlo,monospace}svg.px .mo{font-family:VT,monospace}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1a16);--ink:light-dark(#1d1a16,#fff);--soft:light-dark(#f1eee8,#2e2a24);--mut:light-dark(#625b50,#c0b8aa);--k:#1d1a16;--y:#ffd21f;--r:#e8432e;--g:#1f8a5f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Lilita One",Figtree,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:4px solid #2f5bff;outline-offset:2px}
+.w{max-width:1080px;margin:auto;padding:0 16px}
+.b{min-height:52px;padding:12px 22px;border-radius:14px;background:var(--k);color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 0 #0005}
+.b:active{transform:translateY(3px);box-shadow:none}.b.y{background:var(--y);color:var(--k)}.b.l{background:#fff;color:var(--k);border:3px solid var(--k)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bar{height:12px;border-radius:9px;background:#0002;overflow:hidden}.bar i{display:block;height:100%;background:var(--k);border-radius:9px}
+svg{display:block}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="tok.css"><link rel="stylesheet" href="exa.css"></head><body>
+<style>
+.hero{background:#8fd3ff;color:var(--k);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:10px;padding-top:26px}
+.hero .t{padding-bottom:30px;align-self:center}.hero h1{font-size:clamp(34px,7vw,60px)}
+.hero p{font-size:18px;margin:12px 0 18px;max-width:34ch}
+.sc{position:relative;height:clamp(210px,38vw,360px)}.sc svg{position:absolute;bottom:0}.sc svg:first-child{width:74%;right:-6%;bottom:14%}.sc svg:last-child{width:58%;left:-4%}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--k);color:#fff;text-align:center}
+.st div{padding:12px 6px;font-size:14px}.st b{display:block;font:26px/1.1 "Lilita One"}
+@media(max-width:560px){.hero .w{padding-top:18px}.hero p{font-size:16px;margin:8px 0 14px}.hero .t{padding-bottom:20px}.hero .w{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}.sc svg:first-child{width:110%;right:-34%;bottom:46%}.sc svg:last-child{width:104%;left:4%}.sc{height:260px;align-self:end}}
+</style>
+<main id="home">
+<div class="hero"><div class="w"><div class="t"><h1>Qui a effacé la base de données ?</h1><p id="line"></p><button class="b" id="go">Jouer 5 minutes</button></div><div class="sc" id="sc"></div></div></div>
+<button class="tokb" id="tokb"><span class="w"><canvas id="tbi"></canvas><span><b>FuretTok</b><em id="tokn"></em></span></span></button>
+<div class="st" id="st"></div>
+<style>
+section{padding:30px 0 6px}h2{font-size:28px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:14px}
+.d{text-align:left;color:var(--k);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--c)}
+.d svg{width:100%;height:96px}.d b{font:19px/1.1 "Lilita One";flex:1}.d span{font-size:14px;font-weight:600}
+.m{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.m button{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:center;text-align:left;background:var(--soft);border-radius:16px;padding:12px}.m b{display:block;font:20px/1.15 "Lilita One"}.m span span{font-size:15px;color:var(--mut)}
+.sus{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px;text-align:center}.sus div{background:var(--soft);border-radius:14px;padding:8px 6px 10px;font-size:14px;line-height:1.25}.sus svg{width:84px;margin:auto}.sus b{display:block}.sus .x svg{filter:grayscale(1);opacity:.35}.sus .q{background:var(--r);color:#fff}
+.clue{list-style:none;margin:16px 0 0;padding:0}.clue li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px 0;border-top:2px solid var(--soft);align-items:center}.clue i{font:20px/40px "Lilita One";text-align:center;background:var(--soft);border-radius:9px;height:40px}.clue .ok i{background:var(--y);color:var(--k)}.clue li:not(.ok){color:var(--mut)}
+footer{padding:26px 0 50px;color:var(--mut);font-size:14px}
+</style>
+<div class="w">
+<section><h2>Les 13 dossiers</h2><div class="g" id="dos"></div></section>
+<section><h2>Annales</h2><p class="anp">Les quatre derniers examens, avec le corrigé officiel et une explication pour chaque réponse.</p><div class="m" id="ann"></div></section>
+<section><h2>Façons de jouer</h2><div class="m" id="modes"></div></section>
+<section><h2>Le tableau d'enquête</h2><div class="sus" id="sus"></div><ul class="clue" id="clue"></ul></section>
+<footer id="foot"></footer></div>
+</main>
+<style>
+#dossier .top{background:var(--c);color:var(--k);padding:14px 0 26px}.back{min-height:44px;font-weight:800;padding:8px 0}
+#dossier .hd{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center;margin:4px 0 18px}#dossier h1{font-size:clamp(28px,6vw,44px)}
+video{width:100%;aspect-ratio:16/9;background:#1d1a16;border-radius:14px;display:block}
+#dossier .row{margin:18px 0}#q{width:100%;min-height:50px;border-radius:12px;border:3px solid var(--ink);background:var(--bg);padding:8px 14px;margin:0 0 10px}
+.f{border-top:2px solid var(--soft)}.f summary{padding:13px 0;font-weight:700;cursor:pointer}.f div{padding:0 0 14px}.f ol,.f ul{margin:0;padding-left:22px}.f mark{background:var(--y);color:var(--k);padding:2px 6px;border-radius:5px}
+</style>
+<main id="dossier" hidden><div class="top"><div class="w"><button class="back" id="bk">← Tous les dossiers</button><div class="hd"><div id="dart"></div><div><h1 id="dt"></h1><span id="dm"></span></div></div><video id="v" controls playsinline preload="metadata"></video></div></div>
+<div class="w"><div class="row"><button class="b y" id="dc">Leçon illustrée</button><button class="b" id="dp">Jouer ce dossier</button><button class="b l" id="dl">Réciter les listes</button><button class="b l" id="dn">Épisode suivant</button></div><h2>Toutes les questions et réponses</h2><input id="q" type="search" placeholder="Chercher un mot, ex. récursion" aria-label="Chercher"><div id="fi"></div><footer></footer></div></main>
+<style>
+#play{min-height:100dvh;background:var(--c);color:var(--k);display:flex;flex-direction:column}
+#play[hidden]{display:none}#play .w{width:100%;margin:0 auto;max-width:720px}
+.ph{display:flex;gap:12px;align-items:center;padding:10px 0}.ph button{width:44px;height:44px;font:26px/1 Figtree;font-weight:800}.ph .bar{flex:1}.ph b{font:20px "Lilita One";min-width:58px;text-align:right}
+.qq{background:#fff;border-radius:18px;padding:20px;box-shadow:6px 6px 0 var(--k)}.qq small{font-weight:700;font-size:14px;color:#625b50}.qq h2{font-size:clamp(23px,5.4vw,31px);margin:6px 0 18px}
+.op{display:grid;gap:10px}.op button,.ch button{background:#f1eee8;border:3px solid transparent;border-radius:13px;min-height:54px;padding:10px 14px;text-align:left;font-weight:700;line-height:1.25}
+@media(hover:hover){.op button:hover:enabled{border-color:var(--k)}}
+.op .good,.ch .good{background:#bfead3;border-color:var(--g)}.op .bad,.ch .bad{background:#ffc9c0;border-color:var(--r);animation:sh .3s}.sel{border-color:#2f5bff!important;background:#dce5ff!important}
+@keyframes sh{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ch{display:grid;gap:10px;align-content:start}.ch button{font-size:15px;width:100%}.ch .done{visibility:hidden}
+.rec{display:grid;gap:9px;margin:0 0 16px;padding:0;list-style:none;counter-reset:a}.rec li{background:#f1eee8;border-radius:12px;padding:11px 14px;font-weight:700;min-height:48px;counter-increment:a}.rec li::before{content:counter(a) ". "}.rec li.h{color:#8a8172;background:repeating-linear-gradient(-45deg,#e6e1d7 0 10px,#f1eee8 10px 20px)}.rec li.o{background:var(--y)}
+.fb{display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:end;margin-top:18px}.fb p{background:#fff;border-radius:14px;padding:12px 14px;margin:0;align-self:center}.fb b{font:20px "Lilita One";display:block}
+.nx{position:sticky;bottom:0;padding:14px 0 20px}.nx .b{width:100%}
+.end{text-align:center;padding:16px 0 40px}.end>svg{width:170px;margin:auto}.end h2{font-size:38px;margin:8px 0}.end .row{justify-content:center;margin-top:18px}.cor{text-align:left;background:#fff;border-radius:16px;padding:6px 18px;margin-top:22px}.cor p{border-bottom:2px solid #f1eee8;padding:10px 0;margin:0}.cor p:last-child{border:0}
+</style>
+<style>
+#lecon{min-height:100dvh;background:var(--c);color:var(--k);padding-bottom:96px}#lecon[hidden]{display:none}#lecon .w{max-width:1000px}
+.lg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}#lecon h2{font-size:clamp(25px,5.4vw,36px);margin:4px 0 14px}
+.vz{background:#fff;border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--k)}.vz svg,.vz img{display:block;width:100%;height:auto}.vz img{max-height:56dvh;object-fit:contain;padding:10px}
+.pt{list-style:none;margin:0;padding:0;display:grid;gap:10px}.pt li{background:#fff;border-radius:13px;padding:11px 14px;line-height:1.35}.pt b{display:block;font-weight:800}.pt li span{font-size:16px}.pt .now{background:var(--y)}.pt li:not(.now) span{display:none}
+.lnav{position:fixed;left:0;right:0;bottom:0;background:var(--k);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}.lnav div{max-width:968px;margin:auto;display:grid;grid-template-columns:auto 1fr;gap:12px}.lnav .b{box-shadow:none}
+@media(max-width:700px){.lg{grid-template-columns:minmax(0,1fr)}}
+.qi{width:100%;max-height:300px;object-fit:contain;background:#f1eee8;border-radius:12px;margin:0 0 14px;display:block}
+</style>
+<main id="lecon" hidden><div class="w" id="lw"></div><nav class="lnav"><div><button class="b l" id="lp">Retour</button><button class="b y" id="ln">Suivant</button></div></nav></main>
+<main id="play" hidden><div class="w" id="pw"></div></main>
+<main id="tok" hidden><div class="fr"><div id="tf" tabindex="-1"></div><div class="tb"><button class="ic" id="tx" aria-label="Quitter">×</button><nav><button data-t="all" class="on">Pour toi</button><button data-t="dos">Dossiers</button><button data-t="save">Gardés</button></nav><button class="ic" id="to" aria-label="Réglages">≡</button></div><div id="ts" hidden></div><div id="tg"><div id="tc"></div><h2>FuretTok</h2><div id="tn"></div><button>C'est parti</button></div></div></main>
+<script src="viz.js"></script><script src="art.js"></script><script src="lecon.js"></script><script src="bank.js"></script><script src="annales.js"></script><script src="gen.js"></script><script src="app.js"></script><script src="exa.js"></script><script src="pix.js"></script><script src="tokdata.js"></script><script src="tok.js"></script><script src="pwa.js"></script>
+</body></html>
