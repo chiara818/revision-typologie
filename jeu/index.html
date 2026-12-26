@@ -19,7 +19,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .bar{height:12px;border-radius:9px;background:#0002;overflow:hidden}.bar i{display:block;height:100%;background:var(--k);border-radius:9px}
 svg{display:block}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="tok.css"></head><body>
+</style><link rel="stylesheet" href="tok.css"><link rel="stylesheet" href="exa.css"></head><body>
 <style>
 .hero{background:var(--y);color:var(--k);overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:10px;padding-top:26px}
@@ -47,6 +47,7 @@ footer{padding:26px 0 50px;color:var(--mut);font-size:14px}
 </style>
 <div class="w">
 <section><h2>Les 12 dossiers</h2><div class="g" id="dos"></div></section>
+<section><h2>Annales</h2><p class="anp">Les questions des années passées. J'ai comparé chaque réponse avec tes cours.</p><div class="m" id="ann"></div></section>
 <section><h2>Façons de jouer</h2><div class="m" id="modes"></div></section>
 <section><h2>Le tableau d'enquête</h2><div class="sus" id="sus"></div><ul class="clue" id="clue"></ul></section>
 <footer id="foot"></footer></div>
@@ -87,5 +88,5 @@ video{width:100%;aspect-ratio:16/9;background:#1d1a16;border-radius:14px;display
 <main id="lecon" hidden><div class="w" id="lw"></div><nav class="lnav"><div><button class="b l" id="lp">Retour</button><button class="b y" id="ln">Suivant</button></div></nav></main>
 <main id="play" hidden><div class="w" id="pw"></div></main>
 <main id="tok" hidden><div class="fr"><div id="tf" tabindex="-1"></div><div class="tb"><button class="ic" id="tx" aria-label="Quitter">×</button><nav><button data-t="all" class="on">Pour toi</button><button data-t="dos">Dossiers</button><button data-t="save">Gardés</button></nav><button class="ic" id="to" aria-label="Réglages">≡</button></div><div id="ts" hidden></div><div id="tg"><div id="tc"></div><h2>FuretTok</h2><div id="tn"></div><button>C'est parti</button></div></div></main>
-<script src="art.js"></script><script src="dia1.js"></script><script src="dia2.js"></script><script src="dia3.js"></script><script src="lecon.js"></script><script src="bank.js"></script><script src="app.js"></script><script src="pix.js"></script><script src="tokdata.js"></script><script src="tok.js"></script><script src="pwa.js"></script>
+<script src="art.js"></script><script src="dia1.js"></script><script src="dia2.js"></script><script src="dia3.js"></script><script src="lecon.js"></script><script src="bank.js"></script><script src="annales.js"></script><script src="app.js"></script><script src="exa.js"></script><script src="pix.js"></script><script src="tokdata.js"></script><script src="tok.js"></script><script src="pwa.js"></script>
 </body></html>
