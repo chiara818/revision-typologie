@@ -19,7 +19,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;backgroun
 .bar{height:12px;border-radius:9px;background:#0002;overflow:hidden}.bar i{display:block;height:100%;background:var(--k);border-radius:9px}
 svg{display:block}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="tok.css"><link rel="stylesheet" href="exa.css"></head><body>
+</style><link rel="stylesheet" href="tok.css"><link rel="stylesheet" href="exa.css"><link rel="stylesheet" href="code.css"></head><body>
 <style>
 .hero{background:#8fd3ff;color:var(--k);overflow:hidden}
 .hero .w{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:10px;padding-top:26px}
@@ -60,7 +60,7 @@ video{width:100%;aspect-ratio:16/9;background:#1d1a16;border-radius:14px;display
 .f{border-top:2px solid var(--soft)}.f summary{padding:13px 0;font-weight:700;cursor:pointer}.f div{padding:0 0 14px}.f ol,.f ul{margin:0;padding-left:22px}.f mark{background:var(--y);color:var(--k);padding:2px 6px;border-radius:5px}
 </style>
 <main id="dossier" hidden><div class="top"><div class="w"><button class="back" id="bk">← Tous les dossiers</button><div class="hd"><div id="dart"></div><div><h1 id="dt"></h1><span id="dm"></span></div></div><video id="v" controls playsinline preload="metadata"></video></div></div>
-<div class="w"><div class="row"><button class="b y" id="dc">Leçon illustrée</button><button class="b" id="dp">Jouer ce dossier</button><button class="b l" id="dl">Réciter les listes</button><button class="b l" id="dn">Épisode suivant</button></div><h2>Toutes les questions et réponses</h2><input id="q" type="search" placeholder="Chercher un mot, ex. récursion" aria-label="Chercher"><div id="fi"></div><footer></footer></div></main>
+<div class="w"><div class="row"><button class="b y" id="dc">Leçon illustrée</button><button class="b" id="dp">Jouer ce dossier</button><button class="b" id="dk" hidden>Écrire du code</button><button class="b l" id="dl">Réciter les listes</button><button class="b l" id="dn">Épisode suivant</button></div><h2>Toutes les questions et réponses</h2><input id="q" type="search" placeholder="Chercher un mot, ex. récursion" aria-label="Chercher"><div id="fi"></div><footer></footer></div></main>
 <style>
 #play{min-height:100dvh;background:var(--c);color:var(--k);display:flex;flex-direction:column}
 #play[hidden]{display:none}#play .w{width:100%;margin:0 auto;max-width:720px}
@@ -88,5 +88,5 @@ video{width:100%;aspect-ratio:16/9;background:#1d1a16;border-radius:14px;display
 <main id="lecon" hidden><div class="w" id="lw"></div><nav class="lnav"><div><button class="b l" id="lp">Retour</button><button class="b y" id="ln">Suivant</button></div></nav></main>
 <main id="play" hidden><div class="w" id="pw"></div></main>
 <main id="tok" hidden><div class="fr"><div id="tf" tabindex="-1"></div><div class="tb"><button class="ic" id="tx" aria-label="Quitter">×</button><nav><button data-t="all" class="on">Pour toi</button><button data-t="dos">Dossiers</button><button data-t="save">Gardés</button></nav><button class="ic" id="to" aria-label="Réglages">≡</button></div><div id="ts" hidden></div><div id="tg"><div id="tc"></div><h2>FuretTok</h2><div id="tn"></div><button>C'est parti</button></div></div></main>
-<script src="viz.js"></script><script src="art.js"></script><script src="lecon.js"></script><script src="bank.js"></script><script src="annales.js"></script><script src="gen.js"></script><script src="app.js"></script><script src="exa.js"></script><script src="pix.js"></script><script src="tokdata.js"></script><script src="tok.js"></script><script src="pwa.js"></script>
+<script src="viz.js"></script><script src="art.js"></script><script src="lecon.js"></script><script src="bank.js"></script><script src="annales.js"></script><script src="gen.js"></script><script src="app.js"></script><script src="exa.js"></script><script src="exos.js"></script><script src="code.js"></script><script src="pix.js"></script><script src="tokdata.js"></script><script src="tok.js"></script><script src="pwa.js"></script>
 </body></html>
