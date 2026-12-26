@@ -1,0 +1,2 @@
+Police pixel : Jersey 15 (The Soft Type Project Authors), licence SIL OFL 1.1.
+Voix de synthèse Piper : corpus SIWIS French, et corpus UPMC Pierre (MaryTTS, CC BY-SA 4.0) pour certaines accroches.

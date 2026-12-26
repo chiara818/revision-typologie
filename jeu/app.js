@@ -10,7 +10,7 @@ const EXAM=new Date(2027,0,15,13,0),DAY=864e5,GAP=[0,1,2,4,7,12],GOAL=45;
 const today=(t=new Date())=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,0)}-${String(t.getDate()).padStart(2,0)}`;
 const mid=()=>{const t=new Date();t.setHours(0,0,0,0);return +t};
 let S={v:1,it:{},xp:0,days:{},ex:[],vt:{},vf:0,snd:1};
-const merge=(a,b)=>{if(!b)return a;const o={...a,it:{...a.it},days:{...a.days}};for(const k in b.it||{})if(!o.it[k]||b.it[k][2]>o.it[k][2])o.it[k]=[...b.it[k]];for(const k in b.days||{})o.days[k]=Math.max(o.days[k]||0,b.days[k]);o.xp=Math.max(a.xp||0,b.xp||0);o.ex=(b.ex||[]).length>(a.ex||[]).length?[...b.ex]:a.ex;o.vt={...(b.vt||{}),...a.vt};o.vf=Math.max(a.vf||0,b.vf||0);o.ls={...(b.ls||{}),...(a.ls||{})};return o};
+const merge=(a,b)=>{if(!b)return a;const o={...a,it:{...a.it},days:{...a.days}};for(const k in b.it||{})if(!o.it[k]||b.it[k][2]>o.it[k][2])o.it[k]=[...b.it[k]];for(const k in b.days||{})o.days[k]=Math.max(o.days[k]||0,b.days[k]);o.xp=Math.max(a.xp||0,b.xp||0);o.ex=(b.ex||[]).length>(a.ex||[]).length?[...b.ex]:a.ex;o.vt={...(b.vt||{}),...a.vt};o.vf=Math.max(a.vf||0,b.vf||0);o.ls={...(b.ls||{}),...(a.ls||{})};o.tk={...(a.tk||{})};for(const k in b.tk||{})if(!o.tk[k]||b.tk[k][1]>o.tk[k][1])o.tk[k]=[...b.tk[k]];o.tl={...(b.tl||{}),...(a.tl||{})};o.ts={...(b.ts||{}),...(a.ts||{})};o.to=a.to||b.to;if(!o.to)delete o.to;return o};
 try{S=merge(S,JSON.parse(localStorage.getItem('reiss')||'null'))}catch(e){}
 let ref=null,tm=0,busy=false,dirty=false,cloud='Progression enregistrée sur cet appareil.';
 async function push(){if(!ref||busy)return;busy=true;dirty=false;try{await ref.set(JSON.parse(JSON.stringify(S)));cloud='Progression synchronisée sur tes appareils.'}catch(e){cloud='Synchronisation impossible pour le moment. Tout reste enregistré ici.'}busy=false;foot();if(dirty)later()}
@@ -30,7 +30,7 @@ function pick(pool,n){const m=mid(),w=[],due=[],nw=[],rest=[];for(const x of poo
  const old=[...shuf(w),...shuf(due)].slice(0,Math.ceil(n*.6));let r=[...old,...shuf(c).slice(0,n-old.length)];
  if(r.length<n)r.push(...[...shuf(w),...shuf(due),...shuf(rest)].filter(x=>!r.includes(x)).slice(0,n-r.length));return shuf(r)}
 const LINES=["Pas envie ? Moi non plus. Alors juste 10 questions, et on voit.","Une petite enquête, et tu peux refermer. Promis.","Tu n'as pas besoin d'être motivée pour commencer. Juste de cliquer.","Se tromper maintenant, c'est ne plus se tromper le 15 janvier."];
-function view(n){for(const i of ['home','dossier','play','lecon'])$(i).hidden=i!==n;if(n!=='dossier')$('v').pause();if(n!=='play'){clearInterval(clk);ses=null}if(n!=='lecon')clearInterval(an);scrollTo(0,0)}
+function view(n){for(const i of ['home','dossier','play','lecon','tok'])$(i).hidden=i!==n;if(n!=='tok')self.TOKV?.stop();if(n!=='dossier')$('v').pause();if(n!=='play'){clearInterval(clk);ses=null}if(n!=='lecon')clearInterval(an);scrollTo(0,0)}
 let an=0;
 function home(){view('home');$('sc').innerHTML=svg('musee')+fur(0,0);$('line').textContent=LINES[(S.days[today()]||0)%LINES.length];
  const j=Math.max(0,Math.ceil((new Date(2027,0,15)-mid())/DAY));
@@ -101,6 +101,7 @@ $('lp').onclick=()=>{if(bt){bt--;pts()}else if(sc){sc--;slide();bt=LECON[cur][sc
 $('dc').onclick=()=>lecon(cur);
 $('q').oninput=e=>fiches(e.target.value);
 document.addEventListener('keydown',e=>{if(!$('lecon').hidden){if(e.key==='ArrowRight')$('ln').click();if(e.key==='ArrowLeft')$('lp').click();return}if($('play').hidden||e.metaKey||e.ctrlKey)return;const n=+e.key;if(n>0&&n<9){const b=document.querySelectorAll('.op button:enabled')[n-1];if(b){e.preventDefault();b.click()}}});
-const route=()=>{const m=/^#dossier-(\d+)$/.exec(location.hash);m&&DOS[m[1]-1]?dossier(m[1]-1):home()};
+self.APP={S:()=>S,save,mark,ALL,DOS,shuf,view,today};
+const route=()=>{if(location.hash==='#tok'){self.TOKV?.open();return}const m=/^#dossier-(\d+)$/.exec(location.hash);m&&DOS[m[1]-1]?dossier(m[1]-1):home()};
 addEventListener('hashchange',route);route();
 }
