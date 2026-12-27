@@ -13,3 +13,11 @@
 .co{border-bottom:2px solid #f1eee8;padding:10px 0}.co:last-child{border:0}.co .cd{margin:8px 0}
 
 .md{white-space:pre-line;line-height:1.45;margin:4px 0 8px}.npt{font-size:15px;margin:10px 0 0;color:#4d473d}.npt b{display:inline}.sol .md{margin:4px 0}.exi .npt{margin:0 0 14px}#play .ea{font:500 16px/1.45 Figtree,sans-serif;white-space:pre-wrap}
+#sch button{grid-template-columns:44px 1fr}#sch i{font:20px/44px "Lilita One";text-align:center;background:var(--y);color:var(--k);border-radius:10px}#sch em{font-style:normal;font-weight:700}
+.sq{padding:16px 14px}.sq h2{margin:4px 0 12px}.stb{display:flex;gap:6px;background:#f1eee8;border-radius:12px;padding:4px;margin:0 0 14px}.stb button{flex:1;min-height:44px;border-radius:9px;font-weight:700}.stb .on{background:#1d1a16;color:#fff}
+.scr{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:2px 0 6px}#scv{position:relative;transform-origin:0 0}#scv svg{position:absolute;inset:0;overflow:visible}
+.sl_{position:absolute;display:grid;place-items:center;text-align:center;padding:0;font-weight:700;line-height:1.12;color:#8a8172;border-radius:9px}.sl_ span{display:block;max-width:100%}.sl_.fx{pointer-events:none;color:#625b50;font-weight:600}
+.sl_:not(.fx):not(.ok):not(.ko){background:repeating-linear-gradient(-45deg,#e6e1d7 0 7px,#f6f3ee 7px 14px)}.sl_.kt:not(.fx):not(.ok):not(.ko){outline:2px dashed #b9b0a0;outline-offset:-2px}.sl_.kc{border-radius:50%}.sl_.kl{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.sl_.kq{border-radius:2px}
+.sl_.ok,.sl_.ko{color:#1d1a16}.sl_.ok:not(.kt){background:#bfead3}.sl_.kt.ok span{background:#bfead3;border-radius:4px;padding:1px 3px}.sl_.ko:not(.kt){background:#ffc9c0}.sl_.kt.ko span{background:#ffc9c0;border-radius:4px;padding:1px 3px}#play .sl_.cu{background:#ffd21f!important;color:#1d1a16;outline:3px solid #1d1a16!important;outline-offset:-3px}
+.spt{font-size:16px;font-weight:600;margin:16px 0 10px}.spo{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 20px}.spo button{background:#fff;border:3px solid #1d1a16;border-radius:12px;min-height:46px;padding:6px 12px;font-weight:700;font-size:15px;line-height:1.2;text-align:left}.spo .bad{background:#ffc9c0;border-color:var(--r);animation:sh .3s}
+#sft .exn{padding:0 0 26px}
