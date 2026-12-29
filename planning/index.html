@@ -111,6 +111,31 @@ h3{font-size:17px;margin:0 0 6px;font-weight:800}
 .jourpuce.exam{border:2px solid var(--rose)}
 .phase{font-weight:800;font-size:14px;color:var(--rose-fonce);margin:18px 0 8px}
 
+/* Vue d'ensemble */
+.sem-titre{font-family:var(--display);font-size:21px;font-weight:500;margin:22px 0 8px}
+.jour-entier{background:var(--papier);border:1px solid var(--ligne);border-radius:var(--r-moyen);padding:10px 12px;margin-bottom:10px}
+.jour-entier.auj{border:2px solid var(--lilas-fonce)}
+.jour-entier.passe{opacity:.62}
+.jour-entier.examen{background:linear-gradient(135deg,var(--petale),#fff 70%);border-color:var(--rose)}
+.jour-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.jour-tete b{font-weight:800}
+.jour-tete span{font-size:12px;font-weight:800;color:var(--rose-fonce)}
+.ligne{display:grid;grid-template-columns:22px 52px 1fr;gap:8px;align-items:start;width:100%;text-align:left;border:0;background:none;padding:6px 0;cursor:pointer;border-top:1px dashed var(--ligne)}
+.ligne:first-of-type{border-top:0}
+.ligne .mini{width:20px;height:20px;border-radius:7px;border:2px solid var(--lilas);background:#fff;display:grid;place-items:center;margin-top:1px}
+.ligne .mini svg{width:13px;height:13px;stroke:#fff;stroke-width:3.4;fill:none;opacity:0}
+.ligne.fait .mini{background:var(--rose);border-color:var(--rose)}
+.ligne.fait .mini svg{opacity:1}
+.ligne.fait .txt{text-decoration:line-through;text-decoration-color:var(--rose);opacity:.6}
+.ligne .h{font-size:12px;font-weight:800;color:var(--encre-douce);padding-top:2px}
+.ligne .txt{font-size:14px;font-weight:600;line-height:1.35}
+.ligne .txt i{font-style:normal;font-weight:800;padding:0 7px;border-radius:999px;margin-right:4px;font-size:12px}
+.ligne .txt small{display:block;color:var(--encre-douce);font-weight:600}
+.ligne.exam .txt{font-weight:800;color:var(--rose-fonce)}
+.ligne.calme{cursor:default}
+.ligne.calme .mini{visibility:hidden}
+.ligne.calme .txt{color:var(--encre-douce);font-style:italic}
+
 /* Matières */
 .matieres{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .matiere{border:0;cursor:pointer;text-align:left;border-radius:var(--r-moyen);padding:14px;min-height:122px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
@@ -217,9 +242,20 @@ nav.onglets button[aria-current="page"]{background:var(--petale);color:var(--ros
   <!-- PLANNING -->
   <section class="vue" id="v-planning" aria-labelledby="t-planning">
     <h2 id="t-planning">Planning</h2>
-    <div class="semaine" id="frise" role="group" aria-label="Choisir un jour"></div>
-    <p class="phase" id="phaseJour"></p>
-    <div class="blocs" id="blocsPlanning"></div>
+    <div class="modes" role="group" aria-label="Affichage du planning" style="justify-content:flex-start;margin-bottom:12px">
+      <button class="coche" data-aff="jour" aria-pressed="true">Jour par jour</button>
+      <button class="coche" data-aff="tout" aria-pressed="false">Tout voir</button>
+    </div>
+    <div id="affJour">
+      <div class="semaine" id="frise" role="group" aria-label="Choisir un jour"></div>
+      <p class="phase" id="phaseJour"></p>
+      <div class="blocs" id="blocsPlanning"></div>
+    </div>
+    <div id="affTout" hidden>
+      <p class="discret" style="margin-top:0">Tout ton programme jusqu'au 28 janvier. Touche une ligne pour la cocher.</p>
+      <div id="legende" class="grille" style="margin:0 0 6px"></div>
+      <div id="toutPlanning"></div>
+    </div>
   </section>
 
   <!-- MATIÈRES -->
@@ -432,6 +468,7 @@ function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("visible")
 function coeurs(x,y,n=8){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const sym=["♥","✿","✦","♡"]; for(let i=0;i<n;i++){const c=el("span",{class:"coeur","aria-hidden":"true"},sym[i%4]);c.style.left=(x-10+Math.random()*20)+"px";c.style.top=(y-10)+"px";c.style.color=i%2?"#e889ad":"#9b7fd4";c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.animationDelay=(i*0.05)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),1900)} }
 function danse(){const n=$("#noeud");n.classList.remove("danse");void n.offsetWidth;n.classList.add("danse")}
+const heureDe=(b,i)=>{if(b[3]===true){const m=b[1].match(/(\d+h\d*)–(\d+h\d*)/);if(m)return m[1]+" – "+m[2]}return HEURES[i-2]};
 const blocsActifs=j=>[2,3,4].filter(i=>J[j][i][0]!=="pause");
 const blocFait=(j,i)=>!!S.blocs[J[j][0]+"|"+i];
 const jourFini=j=>{const a=blocsActifs(j);return a.length>0&&a.every(i=>blocFait(j,i))};
@@ -463,7 +500,7 @@ function carteBloc(j,i,surPlanning){
   const fait=blocFait(j,i);
   const btn=el("button",{class:"bloc"+(fait?" fait":"")+(exam?" examen":"")+(calme?" calme":""),"aria-pressed":String(fait)});
   btn.innerHTML=`<span class="case" style="${calme?"":"border-color:"+m.fort}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-    <span><span class="heure">${HEURES[i-2]}</span> ${calme?"":`<span class="puce-matiere" style="background:${m.c};margin-left:4px">${esc(m.nom)}</span>`}
+    <span><span class="heure">${heureDe(b,i)}</span> ${calme?"":`<span class="puce-matiere" style="background:${m.c};margin-left:4px">${esc(m.nom)}</span>`}
     <span class="tache" style="display:block">${esc(b[1])}</span>${b[2]?`<span class="echauffement">D'abord : ${esc(b[2])}</span>`:""}</span>`;
   btn.addEventListener("click",ev=>{
     const k=J[j][0]+"|"+i; const avant=jourFini(j);
@@ -492,16 +529,46 @@ function vueJour(){
 
 /* ---------- Planning ---------- */
 function vuePlanning(){
+  if(aff==="tout"){vueTout();return}
   const f=$("#frise"); f.innerHTML="";
   J.forEach((jj,j)=>{const d=dateDe(jj[0]); const exam=[2,3,4].some(i=>jj[i][3]===true);
     const b=el("button",{class:"jourpuce"+(exam?" exam":""),"aria-pressed":String(j===choisi),"aria-label":JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]+(exam?", jour d'examen":"")});
     const pts=blocsActifs(j).map(i=>`<i class="${blocFait(j,i)?"ok":""}"></i>`).join("");
     b.innerHTML=`<span>${JOURS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b><span>${MC[d.getMonth()]}</span><div class="points">${pts}</div>`;
     b.addEventListener("click",()=>{choisi=j;vuePlanning()}); f.appendChild(b)});
-  const cur=f.children[choisi]; if(cur) cur.scrollIntoView({inline:"center",block:"nearest"});
+  const cur=f.children[choisi]; if(cur) f.scrollLeft=cur.offsetLeft-f.clientWidth/2+cur.clientWidth/2;
   const d=dateDe(J[choisi][0]);
   $("#phaseJour").textContent=JOURS[d.getDay()].replace(/^./,c=>c.toUpperCase())+" "+d.getDate()+" "+MOIS[d.getMonth()]+" · "+PHASES[J[choisi][1]];
   const box=$("#blocsPlanning"); box.innerHTML=""; [2,3,4].forEach(i=>box.appendChild(carteBloc(choisi,i,true)));
+}
+
+/* ---------- Vue d'ensemble ---------- */
+let aff="jour";
+document.querySelectorAll("[data-aff]").forEach(b=>b.addEventListener("click",()=>{aff=b.dataset.aff;
+  document.querySelectorAll("[data-aff]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.aff===aff)));
+  $("#affJour").hidden=aff!=="jour"; $("#affTout").hidden=aff!=="tout"; vuePlanning();
+  if(aff==="tout"){const a=document.querySelector(".jour-entier.auj"); if(a) a.scrollIntoView({block:"start"}); }}));
+function vueTout(){
+  $("#legende").innerHTML=ORDRE.map(m=>`<span class="puce-matiere" style="background:${MAT[m].c}">${MAT[m].nom}</span>`).join("");
+  const box=$("#toutPlanning"); box.innerHTML=""; let semPrec=-1;
+  J.forEach((jj,j)=>{const d=dateDe(jj[0]);
+    const lundi=new Date(d); lundi.setDate(d.getDate()-((d.getDay()+6)%7)); const sem=lundi.getTime();
+    if(sem!==semPrec){semPrec=sem; const fin=new Date(lundi); fin.setDate(lundi.getDate()+6);
+      const deb=j===0?d:lundi; const finS=fin>dateDe(J[J.length-1][0])?dateDe(J[J.length-1][0]):fin;
+      box.appendChild(el("h3",{class:"sem-titre"},"Du "+deb.getDate()+" "+MC[deb.getMonth()]+" au "+finS.getDate()+" "+MC[finS.getMonth()]));}
+    const exam=[2,3,4].find(i=>jj[i][3]===true);
+    const c=el("div",{class:"jour-entier"+(jj[0]===auj?" auj":"")+(jj[0]<auj?" passe":"")+(exam?" examen":"")});
+    c.innerHTML=`<div class="jour-tete"><b>${JOURS[d.getDay()].replace(/^./,x=>x.toUpperCase())} ${d.getDate()} ${MOIS[d.getMonth()]}</b><span>${jj[0]===auj?"Aujourd'hui":exam?"Examen "+MAT[jj[exam][0]].nom:jourFini(j)?"Fini ✓":""}</span></div>`;
+    [2,3,4].forEach(i=>{const b=jj[i]; const calme=b[0]==="pause"; const fait=blocFait(j,i);
+      const l=el("button",{class:"ligne"+(fait?" fait":"")+(calme?" calme":"")+(b[3]===true?" exam":""),"aria-pressed":String(fait)});
+      if(calme) l.setAttribute("tabindex","-1");
+      l.innerHTML=`<span class="mini"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="h">${heureDe(b,i).split(" – ")[0]}</span><span class="txt">${calme?"":`<i style="background:${MAT[b[0]].c}">${MAT[b[0]].nom}</i>`}${esc(b[1])}${b[2]?`<small>D'abord : ${esc(b[2])}</small>`:""}</span>`;
+      if(!calme) l.addEventListener("click",()=>{const k=jj[0]+"|"+i; const avant=jourFini(j);
+        if(S.blocs[k]) delete S.blocs[k]; else {S.blocs[k]=1; danse(); const r=l.getBoundingClientRect(); coeurs(r.left+20,r.top+10,4);
+          if(!avant&&jourFini(j)) setTimeout(()=>{coeurs(innerWidth/2,innerHeight/2,14);toast("Journée terminée, bravo !")},200);}
+        sauver(); const y=scrollY; tout(); scrollTo(0,y);});
+      c.appendChild(l);});
+    box.appendChild(c);});
 }
 
 /* ---------- Matières ---------- */
@@ -561,7 +628,8 @@ $("#prenom").addEventListener("input",e=>{S.prenom=e.target.value.trim().slice(0
 $("#toutEffacer").addEventListener("click",()=>{if(!confirm("Effacer toutes tes coches, verres d'eau et séances ?"))return;S={prenom:S.prenom};sauver();location.reload()});
 
 /* ---------- Navigation ---------- */
-function aller(v){document.querySelectorAll(".vue").forEach(s=>s.classList.toggle("active",s.id===v));
+function aller(v){
+  if(v==="v-planning"&&aff==="tout"){aff="jour";document.querySelectorAll("[data-aff]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.aff==="jour")));$("#affJour").hidden=false;$("#affTout").hidden=true;}document.querySelectorAll(".vue").forEach(s=>s.classList.toggle("active",s.id===v));
   document.querySelectorAll("nav.onglets button").forEach(b=>{if(b.dataset.vue===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   tout(); window.scrollTo(0,0);}
 document.querySelectorAll("nav.onglets button").forEach(b=>b.addEventListener("click",()=>aller(b.dataset.vue)));
