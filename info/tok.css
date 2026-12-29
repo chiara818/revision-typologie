@@ -34,3 +34,8 @@
 .dg{position:absolute;left:3%;width:94%;top:44.5%;transform:translateY(-50%);pointer-events:none;background:#12082e;box-shadow:0 0 0 4px #1b1430,0 0 0 9px #ffd93b,0 0 0 13px #1b1430,0 10px 0 13px #1b1430}.dg svg{display:block;width:100%;height:auto;font-family:"Jersey 15",sans-serif}.dg::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 3px,#0002 3px 5px)}.dg.po{animation:dgp .24s steps(5)}@keyframes dgp{from{transform:translateY(-50%) scale(.2,.02)}60%{transform:translateY(-50%) scale(1.05,.4)}}
 @media(prefers-reduced-motion:reduce){.dg.po{animation:none}}
 .qz .q svg{display:block;width:100%;max-height:24dvh;font-family:Figtree;margin-top:8px}.qz .q .cd{margin:8px 0 0;font-size:13px;max-height:30dvh}.cp{bottom:calc(25.5% - 18px)}
+
+.tk.fi{background:#07040f}.vd{position:absolute;left:0;width:100%;height:auto;aspect-ratio:540/1168;top:calc(56px + env(safe-area-inset-top,0px) - 19cqw);z-index:0;pointer-events:none;-webkit-touch-callout:none}.tk.fi .inf{right:78px}.tk.fi .inf span{display:block;line-height:1}.tk.fi.fin .rl,.tk.fi.fin .inf{opacity:0;pointer-events:none}.tk.fi .rl,.tk.fi .inf{transition:opacity .3s}
+#tok .tb nav{gap:13px}#tok .tb button{font-size:22px}#tok .tb nav button[data-t=film]{color:#ffd93b;opacity:1}
+@media(max-height:700px){.tk.fi .inf span{display:none}}
+@media(max-width:374px){#tok .tb nav{gap:9px}#tok .tb button{font-size:19px}}

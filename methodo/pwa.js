@@ -11,4 +11,9 @@ const p2=document.createElement('p'),d=document.createElement('button');d.classN
 const left=async()=>{const h=new Set((await (await caches.open('furetmeth-tok-1')).keys()).map(r=>r.url));return L.filter(u=>!h.has(u))},sh=async()=>{const n=(await left()).length;d.disabled=!n;d.textContent=n?'Télécharger les FuretTok hors ligne (29 Mo)':'FuretTok disponibles hors ligne'};
 d.onclick=async()=>{d.disabled=true;try{navigator.storage?.persist?.();const c=await caches.open('furetmeth-tok-1'),l=await left();let n=L.length-l.length;await Promise.all([0,1,2,3].map(async()=>{for(let u;u=l.pop();){const r=await fetch(u);if(r.status!==200)throw 0;await c.put(u,r);d.textContent=`Téléchargement : ${++n} sur ${L.length}`}}));await sh()}catch(e){d.disabled=false;d.textContent='Interrompu. Toucher pour reprendre'}};
 sh().catch(()=>p2.remove())
-}
+
+// Grandes vidéos animées
+const p9v=document.createElement('p'),d9v=document.createElement('button');d9v.className='b y';p9v.append(d9v);p2.after(p9v);const L9v=FILMS.flatMap(m=>['mp4','jpg'].map(x=>new URL(`tkv/${m.d+1}.${x}`,location.href.split('#')[0]).href));
+const lf9v=async()=>{const c=await caches.open('furetmeth-film-1'),o=[];for(const u of L9v)if(!await c.match(u))o.push(u);return o},sh9v=async()=>{const n=(await lf9v()).length;d9v.disabled=!n;d9v.textContent=n?`Télécharger les vidéos animées hors ligne (${FILMSMO} Mo)`:'Vidéos animées disponibles hors ligne'};
+d9v.onclick=async()=>{d9v.disabled=true;try{navigator.storage?.persist?.();const c=await caches.open('furetmeth-film-1'),l=await lf9v();let n=L9v.length-l.length;for(const u of l){const r=await fetch(u);if(r.status!==200)throw 0;await c.put(u,r);d9v.textContent=`Téléchargement : ${++n} sur ${L9v.length}`}await sh9v()}catch(e){d9v.disabled=false;d9v.textContent='Interrompu. Toucher pour reprendre'}};
+sh9v().catch(()=>p9v.remove())}

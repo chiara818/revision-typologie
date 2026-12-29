@@ -15,4 +15,9 @@ sh().catch(()=>p2.remove())
 const p3=document.createElement('p'),y=document.createElement('button');y.className='b y';p3.append(y);p2.after(p3);const PF=['pyodide.js','pyodide.asm.js','pyodide.asm.wasm','python_stdlib.zip','pyodide-lock.json'].map(f=>new URL('py/'+f,location.href.split('#')[0]).href);
 const pl=async()=>{const c=await caches.open('furetcode-py-1'),o=[];for(const u of PF)if(!await c.match(u))o.push(u);return o},ps=async()=>{const n=(await pl()).length;y.disabled=!n;y.textContent=n?'Télécharger Python hors ligne (14 Mo)':'Python disponible hors ligne'};
 y.onclick=async()=>{y.disabled=true;y.textContent='Téléchargement de Python…';try{navigator.storage?.persist?.();const c=await caches.open('furetcode-py-1');for(const u of await pl()){const r=await fetch(u);if(r.status!==200)throw 0;if(!await c.match(u))await c.put(u,r)}await ps()}catch(e){y.disabled=false;y.textContent='Interrompu. Toucher pour reprendre'}};
-ps().catch(()=>p3.remove())}
+ps().catch(()=>p3.remove())
+// Grandes vidéos animées
+const p9v=document.createElement('p'),d9v=document.createElement('button');d9v.className='b y';p9v.append(d9v);p2.after(p9v);const L9v=FILMS.flatMap(m=>['mp4','jpg'].map(x=>new URL(`tkv/${m.d+1}.${x}`,location.href.split('#')[0]).href));
+const lf9v=async()=>{const c=await caches.open('furetcode-film-1'),o=[];for(const u of L9v)if(!await c.match(u))o.push(u);return o},sh9v=async()=>{const n=(await lf9v()).length;d9v.disabled=!n;d9v.textContent=n?`Télécharger les vidéos animées hors ligne (${FILMSMO} Mo)`:'Vidéos animées disponibles hors ligne'};
+d9v.onclick=async()=>{d9v.disabled=true;try{navigator.storage?.persist?.();const c=await caches.open('furetcode-film-1'),l=await lf9v();let n=L9v.length-l.length;for(const u of l){const r=await fetch(u);if(r.status!==200)throw 0;await c.put(u,r);d9v.textContent=`Téléchargement : ${++n} sur ${L9v.length}`}await sh9v()}catch(e){d9v.disabled=false;d9v.textContent='Interrompu. Toucher pour reprendre'}};
+sh9v().catch(()=>p9v.remove())}
