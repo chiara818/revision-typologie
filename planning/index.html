@@ -111,30 +111,33 @@ h3{font-size:17px;margin:0 0 6px;font-weight:800}
 .jourpuce.exam{border:2px solid var(--rose)}
 .phase{font-weight:800;font-size:14px;color:var(--rose-fonce);margin:18px 0 8px}
 
-/* Vue d'ensemble */
-.sem-titre{font-family:var(--display);font-size:21px;font-weight:500;margin:22px 0 8px}
-.jour-entier{background:var(--papier);border:1px solid var(--ligne);border-radius:var(--r-moyen);padding:10px 12px;margin-bottom:10px}
-.jour-entier.auj{border:2px solid var(--lilas-fonce)}
-.jour-entier.passe{opacity:.62}
-.jour-entier.examen{background:linear-gradient(135deg,var(--petale),#fff 70%);border-color:var(--rose)}
-.jour-tete{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
-.jour-tete b{font-weight:800}
-.jour-tete span{font-size:12px;font-weight:800;color:var(--rose-fonce)}
-.ligne{display:grid;grid-template-columns:22px 52px 1fr;gap:8px;align-items:start;width:100%;text-align:left;border:0;background:none;padding:6px 0;cursor:pointer;border-top:1px dashed var(--ligne)}
-.ligne:first-of-type{border-top:0}
-.ligne .mini{width:20px;height:20px;border-radius:7px;border:2px solid var(--lilas);background:#fff;display:grid;place-items:center;margin-top:1px}
-.ligne .mini svg{width:13px;height:13px;stroke:#fff;stroke-width:3.4;fill:none;opacity:0}
-.ligne.fait .mini{background:var(--rose);border-color:var(--rose)}
-.ligne.fait .mini svg{opacity:1}
-.ligne.fait .txt{text-decoration:line-through;text-decoration-color:var(--rose);opacity:.6}
-.ligne .h{font-size:12px;font-weight:800;color:var(--encre-douce);padding-top:2px}
-.ligne .txt{font-size:14px;font-weight:600;line-height:1.35}
-.ligne .txt i{font-style:normal;font-weight:800;padding:0 7px;border-radius:999px;margin-right:4px;font-size:12px}
-.ligne .txt small{display:block;color:var(--encre-douce);font-weight:600}
-.ligne.exam .txt{font-weight:800;color:var(--rose-fonce)}
-.ligne.calme{cursor:default}
-.ligne.calme .mini{visibility:hidden}
-.ligne.calme .txt{color:var(--encre-douce);font-style:italic}
+/* Grand tableau */
+.grand{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -12px;padding:0 0 6px}
+.tableau{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed;font-size:11.5px;line-height:1.3}
+.tableau caption{text-align:left;font-family:var(--display);font-size:22px;padding:4px 6px 8px;caption-side:top}
+.tableau thead th{position:sticky;top:0;z-index:2;background:var(--encre);color:#fff;font-weight:800;font-size:12px;padding:7px 5px;border-radius:12px;text-align:left}
+.tableau thead th small{display:block;font-weight:600;color:#e8d9f6;font-size:10px}
+.tableau .c-jour{width:44px;text-align:center}
+.tableau tbody th.c-jour{background:var(--papier);border-radius:12px;padding:6px 2px;vertical-align:middle;border:1px solid var(--ligne)}
+.tableau tbody th.c-jour span{display:block;font-size:11px;font-weight:800;color:var(--encre-douce)}
+.tableau tbody th.c-jour b{display:block;font-family:var(--display);font-size:18px;line-height:1.1}
+.tableau tbody th.c-jour em{font-style:normal;color:var(--rose-fonce);font-size:12px}
+.tableau tr.mois th{background:none;text-align:left;font-family:var(--display);font-weight:500;font-size:20px;padding:14px 6px 2px;color:var(--rose-fonce)}
+.tableau td{vertical-align:top;border-radius:12px;padding:0;background:var(--fond,transparent)}
+.tableau td.vide{background:repeating-linear-gradient(135deg,#fff 0 6px,#f6f0fb 6px 12px);border:1px solid var(--ligne)}
+.tableau td .calme{display:block;padding:6px;color:var(--encre-douce);font-style:italic}
+.cellule{display:block;width:100%;height:100%;min-height:54px;text-align:left;border:0;background:none;padding:6px;border-radius:12px;cursor:pointer;font-size:11.5px;overflow-wrap:anywhere;hyphens:auto;font-weight:600;color:var(--encre)}
+.cellule .nm{display:block;font-weight:800;font-size:11px;color:var(--bord);margin-bottom:2px}
+.cellule .pre{display:block;margin-top:4px;font-size:11px;color:var(--encre-douce)}
+.tableau td.cfait{opacity:.5}
+.tableau td.cfait .cellule{text-decoration:line-through;text-decoration-color:var(--rose)}
+.tableau td.cexam{box-shadow:inset 0 0 0 2px var(--rose);background:linear-gradient(135deg,var(--petale),#fff)}
+.tableau td.cexam .cellule{font-weight:800;color:var(--rose-fonce)}
+.tableau td.cexam .nm{color:var(--rose-fonce)}
+.tableau tr.auj th.c-jour{background:var(--lilas-fonce);color:#fff;border-color:var(--lilas-fonce)}
+.tableau tr.auj th.c-jour span{color:#f3eafb}
+.tableau tr.passe{opacity:.55}
+.tableau tr.jexam th.c-jour{border:2px solid var(--rose)}
 
 /* Matières */
 .matieres{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -196,6 +199,7 @@ nav.onglets button[aria-current="page"]{background:var(--petale);color:var(--ros
 .toast.visible{opacity:1}
 
 @media (min-width:420px){.deux{grid-template-columns:1fr 1fr}}
+@media (min-width:700px){.tableau{font-size:13px}.cellule{font-size:13px;padding:8px}.tableau .c-jour{width:58px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -244,7 +248,7 @@ nav.onglets button[aria-current="page"]{background:var(--petale);color:var(--ros
     <h2 id="t-planning">Planning</h2>
     <div class="modes" role="group" aria-label="Affichage du planning" style="justify-content:flex-start;margin-bottom:12px">
       <button class="coche" data-aff="jour" aria-pressed="true">Jour par jour</button>
-      <button class="coche" data-aff="tout" aria-pressed="false">Tout voir</button>
+      <button class="coche" data-aff="tout" aria-pressed="false">Grand planning</button>
     </div>
     <div id="affJour">
       <div class="semaine" id="frise" role="group" aria-label="Choisir un jour"></div>
@@ -252,7 +256,7 @@ nav.onglets button[aria-current="page"]{background:var(--petale);color:var(--ros
       <div class="blocs" id="blocsPlanning"></div>
     </div>
     <div id="affTout" hidden>
-      <p class="discret" style="margin-top:0">Tout ton programme jusqu'au 28 janvier. Touche une ligne pour la cocher.</p>
+      <p class="discret" style="margin-top:0">Tout ton programme d'un coup, comme un grand tableau. Touche une case pour la cocher.</p>
       <div id="legende" class="grille" style="margin:0 0 6px"></div>
       <div id="toutPlanning"></div>
     </div>
@@ -547,28 +551,29 @@ let aff="jour";
 document.querySelectorAll("[data-aff]").forEach(b=>b.addEventListener("click",()=>{aff=b.dataset.aff;
   document.querySelectorAll("[data-aff]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.aff===aff)));
   $("#affJour").hidden=aff!=="jour"; $("#affTout").hidden=aff!=="tout"; vuePlanning();
-  if(aff==="tout"){const a=document.querySelector(".jour-entier.auj"); if(a) a.scrollIntoView({block:"start"}); }}));
+  if(aff==="tout"){const a=document.querySelector(".tableau tr.auj"); if(a) a.scrollIntoView({block:"center"}); }}));
 function vueTout(){
   $("#legende").innerHTML=ORDRE.map(m=>`<span class="puce-matiere" style="background:${MAT[m].c}">${MAT[m].nom}</span>`).join("");
-  const box=$("#toutPlanning"); box.innerHTML=""; let semPrec=-1;
+  const debut=dateDe(J[0][0]), fin=dateDe(J[J.length-1][0]);
+  let h=`<div class="grand"><table class="tableau"><caption>Du ${debut.getDate()} ${MOIS[debut.getMonth()]} au ${fin.getDate()} ${MOIS[fin.getMonth()]}</caption>
+  <thead><tr><th scope="col" class="c-jour">Jour</th><th scope="col">Matin<small>10h – 12h30</small></th><th scope="col">Après-midi<small>14h – 16h30</small></th><th scope="col">Soir<small>17h – 18h30</small></th></tr></thead><tbody>`;
+  let moisPrec=-1;
   J.forEach((jj,j)=>{const d=dateDe(jj[0]);
-    const lundi=new Date(d); lundi.setDate(d.getDate()-((d.getDay()+6)%7)); const sem=lundi.getTime();
-    if(sem!==semPrec){semPrec=sem; const fin=new Date(lundi); fin.setDate(lundi.getDate()+6);
-      const deb=j===0?d:lundi; const finS=fin>dateDe(J[J.length-1][0])?dateDe(J[J.length-1][0]):fin;
-      box.appendChild(el("h3",{class:"sem-titre"},"Du "+deb.getDate()+" "+MC[deb.getMonth()]+" au "+finS.getDate()+" "+MC[finS.getMonth()]));}
-    const exam=[2,3,4].find(i=>jj[i][3]===true);
-    const c=el("div",{class:"jour-entier"+(jj[0]===auj?" auj":"")+(jj[0]<auj?" passe":"")+(exam?" examen":"")});
-    c.innerHTML=`<div class="jour-tete"><b>${JOURS[d.getDay()].replace(/^./,x=>x.toUpperCase())} ${d.getDate()} ${MOIS[d.getMonth()]}</b><span>${jj[0]===auj?"Aujourd'hui":exam?"Examen "+MAT[jj[exam][0]].nom:jourFini(j)?"Fini ✓":""}</span></div>`;
-    [2,3,4].forEach(i=>{const b=jj[i]; const calme=b[0]==="pause"; const fait=blocFait(j,i);
-      const l=el("button",{class:"ligne"+(fait?" fait":"")+(calme?" calme":"")+(b[3]===true?" exam":""),"aria-pressed":String(fait)});
-      if(calme) l.setAttribute("tabindex","-1");
-      l.innerHTML=`<span class="mini"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="h">${heureDe(b,i).split(" – ")[0]}</span><span class="txt">${calme?"":`<i style="background:${MAT[b[0]].c}">${MAT[b[0]].nom}</i>`}${esc(b[1])}${b[2]?`<small>D'abord : ${esc(b[2])}</small>`:""}</span>`;
-      if(!calme) l.addEventListener("click",()=>{const k=jj[0]+"|"+i; const avant=jourFini(j);
-        if(S.blocs[k]) delete S.blocs[k]; else {S.blocs[k]=1; danse(); const r=l.getBoundingClientRect(); coeurs(r.left+20,r.top+10,4);
-          if(!avant&&jourFini(j)) setTimeout(()=>{coeurs(innerWidth/2,innerHeight/2,14);toast("Journée terminée, bravo !")},200);}
-        sauver(); const y=scrollY; tout(); scrollTo(0,y);});
-      c.appendChild(l);});
-    box.appendChild(c);});
+    if(d.getMonth()!==moisPrec){moisPrec=d.getMonth();h+=`<tr class="mois"><th colspan="4" scope="rowgroup">${MOIS[d.getMonth()].replace(/^./,x=>x.toUpperCase())} ${d.getFullYear()}</th></tr>`}
+    const exam=[2,3,4].some(i=>jj[i][3]===true);
+    const cls=[jj[0]===auj?"auj":"",jj[0]<auj?"passe":"",exam?"jexam":"",jourFini(j)?"jfini":""].join(" ");
+    h+=`<tr class="${cls}"><th scope="row" class="c-jour"><span>${JOURS[d.getDay()].slice(0,3)}.</span><b>${d.getDate()}</b>${jourFini(j)?'<em aria-label="journée finie">♥</em>':""}</th>`;
+    [2,3,4].forEach(i=>{const b=jj[i], calme=b[0]==="pause", fait=blocFait(j,i), ex=b[3]===true;
+      h+=`<td class="${calme?"vide":""}${ex?" cexam":""}${fait?" cfait":""}" style="${calme?"":"--fond:"+MAT[b[0]].c+";--bord:"+MAT[b[0]].fort}">`+
+        (calme?`<span class="calme">${esc(b[1])}</span>`:
+        `<button class="cellule" data-j="${j}" data-i="${i}" aria-pressed="${fait}"><span class="nm">${ex?"♥ Examen de "+esc(MAT[b[0]].nom.toLowerCase()):esc(MAT[b[0]].nom)}${fait?" ✓":""}</span>${esc(ex?b[1].split(", ").slice(1).join(", "):b[1])}${b[2]?`<span class="pre">+ ${esc(b[2])}</span>`:""}</button>`)+`</td>`});
+    h+="</tr>";});
+  h+="</tbody></table></div>";
+  const box=$("#toutPlanning"); box.innerHTML=h;
+  box.querySelectorAll(".cellule").forEach(c=>c.addEventListener("click",()=>{const j=+c.dataset.j,i=+c.dataset.i,k=J[j][0]+"|"+i,avant=jourFini(j);
+    if(S.blocs[k]) delete S.blocs[k]; else {S.blocs[k]=1;danse();const r=c.getBoundingClientRect();coeurs(r.left+r.width/2,r.top+10,4);
+      if(!avant&&jourFini(j))setTimeout(()=>{coeurs(innerWidth/2,innerHeight/2,14);toast("Journée terminée, bravo !")},200);}
+    sauver();const y=scrollY,g=box.querySelector(".grand"),x=g?g.scrollLeft:0;tout();scrollTo(0,y);const g2=box.querySelector(".grand");if(g2)g2.scrollLeft=x;}));
 }
 
 /* ---------- Matières ---------- */
