@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon carnet de révisions</title>
+<meta name="theme-color" content="#f3eafb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Révisions">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,700;1,6..96,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lavande:#f3eafb; --petale:#fbe3ec; --lilas:#c8b3ec; --lilas-fonce:#9b7fd4;
+  --rose:#e889ad; --rose-fonce:#c25a85; --encre:#4a2c5e; --encre-douce:#7a6390;
+  --papier:#fffbfd; --ligne:#eadcf4;
+  --chimie:#ffd9c7; --physique:#cfe3fb; --maths:#e3d5fb; --info:#d4f1e6; --typo:#fbd5e4; --methodo:#fff1c7; --crimino:#e9d9f0; --pause:#f1edf5;
+  --display:"Bodoni Moda", "Didot", Georgia, serif;
+  --texte:"Nunito", system-ui, -apple-system, sans-serif;
+  --r-grand:28px; --r-moyen:18px; --r-petit:12px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--texte);color:var(--encre);background:
+  radial-gradient(1200px 500px at 110% -10%, var(--petale), transparent 60%),
+  radial-gradient(900px 500px at -20% 10%, #efe3fd, transparent 60%), var(--lavande);
+  min-height:100vh;font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit}
+a{color:var(--rose-fonce)}
+:focus-visible{outline:3px solid var(--lilas-fonce);outline-offset:2px;border-radius:8px}
+.app{max-width:560px;margin:0 auto;padding:0 18px calc(110px + env(safe-area-inset-bottom))}
+
+/* En-tête */
+.entete{position:relative;padding:calc(22px + env(safe-area-inset-top)) 0 8px;overflow:hidden}
+.entete .date{font-weight:700;color:var(--encre-douce);font-size:14px;margin:0}
+.entete h1{font-family:var(--display);font-weight:500;font-size:40px;line-height:1.05;margin:4px 0 0;letter-spacing:-.5px}
+.entete h1 em{font-style:italic;color:var(--rose-fonce)}
+.noeud{position:absolute;right:-6px;top:calc(8px + env(safe-area-inset-top));width:112px;height:112px;transform-origin:50% 45%}
+.noeud.danse{animation:danse .9s ease}
+@keyframes danse{0%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.08)}45%{transform:rotate(10deg)}70%{transform:rotate(-5deg)}100%{transform:rotate(0)}}
+.etoile{position:absolute;width:14px;height:14px;opacity:.9;animation:scintille 3.6s ease-in-out infinite}
+@keyframes scintille{0%,100%{transform:scale(.6);opacity:.35}50%{transform:scale(1);opacity:1}}
+
+/* Vues */
+.vue{display:none}
+.vue.active{display:block;animation:apparait .25s ease}
+@keyframes apparait{from{opacity:0}to{opacity:1}}
+h2{font-family:var(--display);font-weight:500;font-size:28px;margin:26px 0 12px;letter-spacing:-.3px}
+h3{font-size:17px;margin:0 0 6px;font-weight:800}
+.discret{color:var(--encre-douce);font-size:14px}
+
+/* Compte à rebours : l'élément fort */
+.rebours{position:relative;background:var(--papier);border-radius:var(--r-grand);padding:20px;margin-top:14px;display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center;box-shadow:0 10px 30px -12px rgba(155,127,212,.45);border:1px solid #fff}
+.perle{position:relative;width:118px;height:118px}
+.perle svg{width:100%;height:100%;transform:rotate(-90deg)}
+.perle .chiffre{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.perle .chiffre b{font-family:var(--display);font-size:42px;line-height:1;font-weight:700}
+.perle .chiffre span{display:block;font-size:12px;font-weight:700;color:var(--encre-douce)}
+.rebours h3{font-family:var(--display);font-size:24px;font-weight:500;margin:0}
+.rebours p{margin:4px 0 0}
+.puce-matiere{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:800}
+
+/* Blocs du jour */
+.blocs{display:grid;gap:12px}
+.bloc{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;text-align:left;width:100%;border:0;cursor:pointer;padding:14px;border-radius:var(--r-moyen);background:var(--papier);border:1px solid var(--ligne);transition:transform .15s ease, background .2s}
+.bloc:active{transform:scale(.98)}
+.bloc .case{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;border:2px solid var(--lilas);background:#fff}
+.bloc .case svg{width:24px;height:24px;stroke:var(--rose-fonce);stroke-width:3;fill:none;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .3s ease}
+.bloc.fait{background:linear-gradient(135deg,#fff 0%, var(--petale) 120%)}
+.bloc.fait .case{background:var(--petale);border-color:var(--rose)}
+.bloc.fait .case svg{stroke-dashoffset:0}
+.bloc.fait .tache{text-decoration:line-through;text-decoration-color:var(--rose);opacity:.7}
+.bloc .heure{font-size:13px;font-weight:800;color:var(--encre-douce)}
+.bloc .tache{font-weight:700;margin-top:2px}
+.bloc .echauffement{font-size:13px;margin-top:6px;color:var(--encre-douce);background:var(--lavande);display:inline-block;padding:3px 10px;border-radius:999px}
+.bloc.examen{border:2px solid var(--rose);background:linear-gradient(135deg,var(--petale),#fff)}
+.bloc.calme .case{border-style:dashed}
+
+.barre{height:12px;border-radius:999px;background:#fff;border:1px solid var(--ligne);overflow:hidden}
+.barre i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--lilas),var(--rose));width:0;transition:width .5s ease}
+
+.mot{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.35;margin:22px 4px 0;color:var(--encre)}
+
+/* Bien-être */
+.carte{background:var(--papier);border-radius:var(--r-moyen);padding:16px;border:1px solid var(--ligne)}
+.gouttes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.goutte{width:34px;height:40px;border:0;background:none;padding:0;cursor:pointer}
+.goutte svg{width:100%;height:100%}
+.goutte path{fill:#fff;stroke:var(--lilas-fonce);stroke-width:1.6;transition:fill .2s}
+.goutte.pleine path{fill:#d9c9f6}
+.humeurs{display:flex;gap:8px;margin-top:8px}
+.humeur{flex:1;border:1px solid var(--ligne);background:#fff;border-radius:14px;padding:8px 0;font-size:22px;cursor:pointer}
+.humeur[aria-pressed="true"]{background:var(--petale);border-color:var(--rose)}
+.deux{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+
+/* Planning */
+.semaine{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.jourpuce{flex:0 0 auto;scroll-snap-align:start;width:58px;border:1px solid var(--ligne);background:var(--papier);border-radius:18px;padding:8px 0;text-align:center;cursor:pointer}
+.jourpuce b{display:block;font-family:var(--display);font-size:22px;line-height:1.1}
+.jourpuce span{font-size:12px;font-weight:700;color:var(--encre-douce)}
+.jourpuce .points{display:flex;justify-content:center;gap:3px;margin-top:4px}
+.jourpuce .points i{width:6px;height:6px;border-radius:50%;background:var(--ligne)}
+.jourpuce .points i.ok{background:var(--rose)}
+.jourpuce[aria-pressed="true"]{background:var(--encre);color:#fff;border-color:var(--encre)}
+.jourpuce[aria-pressed="true"] span{color:#e8d9f6}
+.jourpuce.exam{border:2px solid var(--rose)}
+.phase{font-weight:800;font-size:14px;color:var(--rose-fonce);margin:18px 0 8px}
+
+/* Matières */
+.matieres{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.matiere{border:0;cursor:pointer;text-align:left;border-radius:var(--r-moyen);padding:14px;min-height:122px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.matiere .nom{font-family:var(--display);font-size:22px;font-weight:500;line-height:1.1}
+.matiere .quand{font-size:13px;font-weight:700;opacity:.8}
+.matiere .barre{height:8px;margin-top:10px;background:rgba(255,255,255,.7);border:0}
+.matiere .dessin{position:absolute;right:8px;top:8px;width:34px;height:34px;opacity:.85}
+
+.fiche{display:none}
+.fiche.ouverte{display:block}
+.retour{border:0;background:none;font-weight:800;color:var(--rose-fonce);padding:14px 0 0;cursor:pointer}
+.infos{display:grid;gap:10px;margin:0}
+.infos div{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.infos dt{font-weight:800;color:var(--encre-douce);font-size:14px}
+.infos dd{margin:0}
+.groupe{margin-top:16px}
+.groupe h3 small{font-weight:600;color:var(--encre-douce)}
+.grille{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.coche{border:1px solid var(--ligne);background:#fff;border-radius:999px;padding:7px 13px;font-weight:700;font-size:14px;cursor:pointer}
+.coche[aria-pressed="true"]{background:var(--rose);border-color:var(--rose);color:#fff}
+.liens{display:grid;gap:8px;margin-top:8px}
+.liens a{display:block;background:#fff;border:1px solid var(--ligne);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--encre);font-weight:700}
+.liens a span{display:block;font-weight:600;font-size:13px;color:var(--encre-douce)}
+.astuce{background:var(--lavande);border-radius:14px;padding:12px 14px;margin-top:12px}
+
+/* Focus */
+.minuteur{display:grid;place-items:center;margin-top:10px}
+.cadran{position:relative;width:250px;height:250px}
+.cadran svg.anneau{width:100%;height:100%;transform:rotate(-90deg)}
+.cadran .temps{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.cadran .temps b{font-family:var(--display);font-size:58px;font-weight:500;letter-spacing:-1px}
+.cadran .temps span{display:block;font-weight:800;color:var(--encre-douce);font-size:14px;margin-top:-6px}
+.boutons{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:13px 22px;font-weight:800;cursor:pointer;background:var(--encre);color:#fff}
+.btn.doux{background:#fff;color:var(--encre);border:1px solid var(--ligne)}
+.modes{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.modes .coche{font-size:13px}
+.tomates{display:flex;gap:6px;justify-content:center;margin-top:14px;font-size:20px;min-height:28px}
+
+/* Bilan */
+.ligne-bilan{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;margin:10px 0}
+.ligne-bilan b{font-size:14px}
+.ligne-bilan span{font-size:13px;font-weight:800;text-align:right;color:var(--encre-douce)}
+.deja li{margin:4px 0}
+label.champ{display:block;font-weight:800;font-size:14px;margin-top:8px}
+input.champ{width:100%;margin-top:6px;padding:12px 14px;border-radius:14px;border:1px solid var(--ligne);font:inherit;background:#fff;color:var(--encre)}
+
+/* Navigation */
+nav.onglets{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(540px,calc(100% - 24px));display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,251,253,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid #fff;border-radius:26px;padding:6px;box-shadow:0 12px 30px -10px rgba(74,44,94,.35);z-index:5}
+nav.onglets button{border:0;background:none;border-radius:20px;padding:8px 0 6px;cursor:pointer;font-size:11px;font-weight:800;color:var(--encre-douce);display:grid;justify-items:center;gap:2px}
+nav.onglets button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.onglets button[aria-current="page"]{background:var(--petale);color:var(--rose-fonce)}
+
+/* Cœurs */
+.coeur{position:fixed;pointer-events:none;z-index:20;font-size:22px;animation:monte 1.6s ease-out forwards}
+@keyframes monte{from{transform:translate(0,0) scale(.6);opacity:1}to{transform:translate(var(--dx),-220px) scale(1.2);opacity:0}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(98px + env(safe-area-inset-bottom));background:var(--encre);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;z-index:21;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;text-align:center}
+.toast.visible{opacity:1}
+
+@media (min-width:420px){.deux{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="entete">
+    <p class="date" id="dateDuJour"></p>
+    <h1 id="salut">Coucou <em>toi</em></h1>
+    <svg class="noeud" id="noeud" viewBox="0 0 120 120" aria-hidden="true">
+      <path d="M60 58 C40 30,10 30,14 52 C17 70,42 70,60 60Z" fill="#f6c3d7" stroke="#c25a85" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M60 58 C80 30,110 30,106 52 C103 70,78 70,60 60Z" fill="#f6c3d7" stroke="#c25a85" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M30 48 C38 46,46 50,52 56 M90 48 C82 46,74 50,68 56" fill="none" stroke="#e889ad" stroke-width="2" stroke-linecap="round"/>
+      <path d="M55 64 L44 100 L52 97 L56 104 L60 68Z M65 64 L76 100 L68 97 L64 104 L60 68Z" fill="#e3d5fb" stroke="#9b7fd4" stroke-width="2.2" stroke-linejoin="round"/>
+      <ellipse cx="60" cy="60" rx="9" ry="10" fill="#fbe3ec" stroke="#c25a85" stroke-width="2.5"/>
+    </svg>
+    <svg class="etoile" style="right:118px;top:34px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8Z" fill="#e889ad"/></svg>
+    <svg class="etoile" style="right:96px;top:104px;animation-delay:1.2s" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8Z" fill="#c8b3ec"/></svg>
+    <svg class="etoile" style="right:6px;top:118px;animation-delay:2.2s;width:10px;height:10px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0 L12 8 L20 10 L12 12 L10 20 L8 12 L0 10 L8 8Z" fill="#9b7fd4"/></svg>
+  </header>
+
+  <!-- AUJOURD'HUI -->
+  <section class="vue active" id="v-jour" aria-labelledby="t-jour">
+    <h2 id="t-jour" class="sr-only" style="position:absolute;left:-9999px">Aujourd'hui</h2>
+    <div class="rebours" id="rebours"></div>
+    <h2>Ta journée</h2>
+    <p class="discret" id="resumeJour"></p>
+    <div class="barre" style="margin:8px 0 14px"><i id="barreJour"></i></div>
+    <div class="blocs" id="blocsJour"></div>
+    <p class="mot" id="motDoux"></p>
+    <div class="deux">
+      <div class="carte">
+        <h3>Verres d'eau</h3>
+        <p class="discret" style="margin:0">Touche une goutte à chaque verre.</p>
+        <div class="gouttes" id="gouttes"></div>
+      </div>
+      <div class="carte">
+        <h3>Comment tu te sens ?</h3>
+        <p class="discret" style="margin:0">Juste pour toi, ça reste sur ton téléphone.</p>
+        <div class="humeurs" id="humeurs"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANNING -->
+  <section class="vue" id="v-planning" aria-labelledby="t-planning">
+    <h2 id="t-planning">Planning</h2>
+    <div class="semaine" id="frise" role="group" aria-label="Choisir un jour"></div>
+    <p class="phase" id="phaseJour"></p>
+    <div class="blocs" id="blocsPlanning"></div>
+  </section>
+
+  <!-- MATIÈRES -->
+  <section class="vue" id="v-matieres" aria-labelledby="t-matieres">
+    <div id="listeMatieres">
+      <h2 id="t-matieres">Mes matières</h2>
+      <p class="discret">Les examens sont dans l'ordre. Touche une matière pour voir ce qui t'attend et cocher ce que tu as fait.</p>
+      <div class="matieres" id="matieres"></div>
+    </div>
+    <div class="fiche" id="fiche"></div>
+  </section>
+
+  <!-- FOCUS -->
+  <section class="vue" id="v-focus" aria-labelledby="t-focus">
+    <h2 id="t-focus">Focus</h2>
+    <p class="discret">Travaille 25 minutes, puis fais 5 minutes de vraie pause. Une seule chose à la fois.</p>
+    <div class="modes" role="group" aria-label="Durée">
+      <button class="coche" data-mode="travail" aria-pressed="true">Travail 25 min</button>
+      <button class="coche" data-mode="pause" aria-pressed="false">Pause 5 min</button>
+      <button class="coche" data-mode="longue" aria-pressed="false">Grande pause 15 min</button>
+    </div>
+    <div class="minuteur">
+      <div class="cadran">
+        <svg class="anneau" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="#fffbfd" stroke="#eadcf4" stroke-width="9"/>
+          <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="url(#degrade)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/>
+          <defs><linearGradient id="degrade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8b3ec"/><stop offset="1" stop-color="#e889ad"/></linearGradient></defs>
+        </svg>
+        <div class="temps" aria-live="polite"><div><b id="chrono">25:00</b><span id="etatChrono">Prête quand tu l'es</span></div></div>
+      </div>
+    </div>
+    <div class="boutons">
+      <button class="btn" id="lancer">Lancer</button>
+      <button class="btn doux" id="remettre">Recommencer</button>
+    </div>
+    <div class="tomates" id="tomates" aria-label="Séances terminées aujourd'hui"></div>
+    <div class="astuce">
+      <b>Pendant les 5 minutes de pause</b><br>
+      Lève-toi, bois un verre d'eau, regarde loin par la fenêtre. Pas de téléphone, sinon la pause ne repose pas vraiment.
+    </div>
+  </section>
+
+  <!-- BILAN -->
+  <section class="vue" id="v-bilan" aria-labelledby="t-bilan">
+    <h2 id="t-bilan">Mon bilan</h2>
+    <div class="carte">
+      <h3>Jours terminés</h3>
+      <p class="discret" id="joursFaits" style="margin:0 0 8px"></p>
+      <div class="barre"><i id="barreJours"></i></div>
+    </div>
+    <div class="carte" style="margin-top:12px">
+      <h3>Par matière</h3>
+      <div id="bilanMatieres"></div>
+    </div>
+    <div class="carte" style="margin-top:12px">
+      <h3>Déjà fait avant le 29 décembre</h3>
+      <ul class="deja">
+        <li>Chimie : chapitres 1 à 4, séries 1 à 6, fiche du chapitre 4</li>
+        <li>Physique : chapitres 1 à 4, séries 1 à 4</li>
+        <li>Maths : chapitre 1, séries 1 à 4</li>
+        <li>Typo et méthodo : toutes les fiches revues une fois</li>
+        <li>Info : midterm réussi avec 4,9</li>
+        <li>Résumés de cours faits pour toutes les matières, plus trois applis de révision</li>
+      </ul>
+    </div>
+    <div class="carte" style="margin-top:12px">
+      <h3>Réglages</h3>
+      <label class="champ" for="prenom">Ton prénom pour l'accueil</label>
+      <input class="champ" id="prenom" autocomplete="given-name" placeholder="Par exemple Chiara">
+      <p class="discret">Tes coches restent sur cet appareil. Sur un autre téléphone ou ordinateur, elles repartent de zéro.</p>
+      <button class="btn doux" id="toutEffacer">Effacer toutes mes coches</button>
+    </div>
+  </section>
+</div>
+
+<nav class="onglets" aria-label="Navigation">
+  <button data-vue="v-jour" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Aujourd'hui</button>
+  <button data-vue="v-planning"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Planning</button>
+  <button data-vue="v-matieres"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z"/></svg>Matières</button>
+  <button data-vue="v-focus"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Focus</button>
+  <button data-vue="v-bilan"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Bilan</button>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+/* ---------- Données ---------- */
+const MAT = {
+  chimie:{nom:"Chimie",c:"var(--chimie)",fort:"#d9825b",dessin:'<path d="M12 4h10M14 4v9L7 26a3 3 0 0 0 2.6 4.5h14.8A3 3 0 0 0 27 26l-7-13V4" fill="#fff8" stroke="#a5563a" stroke-width="2" stroke-linejoin="round"/><path d="M10 22h14" stroke="#a5563a" stroke-width="2"/><circle cx="15" cy="26" r="1.6" fill="#a5563a"/><circle cx="20" cy="24" r="1.2" fill="#a5563a"/>'},
+  typo:{nom:"Typologie",c:"var(--typo)",fort:"#c25a85",dessin:'<path d="M17 5c-6 0-10 5-10 11 0 7 4 13 10 13s10-6 10-13c0-6-4-11-10-11z" fill="none" stroke="#a3416b" stroke-width="2"/><path d="M17 9c-4 0-6 3-6 7s2 9 6 9 6-5 6-9-2-7-6-7z M17 13c-2 0-2.5 2-2.5 3.5S15 21 17 21s2.5-3 2.5-4.5S19 13 17 13z" fill="none" stroke="#a3416b" stroke-width="1.6"/>'},
+  methodo:{nom:"Méthodologie",c:"var(--methodo)",fort:"#b8902a",dessin:'<circle cx="14" cy="14" r="8" fill="#fff8" stroke="#8c6a12" stroke-width="2.2"/><path d="M20 20l8 8" stroke="#8c6a12" stroke-width="3" stroke-linecap="round"/>'},
+  physique:{nom:"Physique",c:"var(--physique)",fort:"#4d7fc0",dessin:'<path d="M4 26C9 10 22 6 30 8" fill="none" stroke="#3a669e" stroke-width="2" stroke-dasharray="3 3"/><circle cx="30" cy="8" r="3.5" fill="#3a669e"/><path d="M3 29h28" stroke="#3a669e" stroke-width="2"/>'},
+  maths:{nom:"Maths",c:"var(--maths)",fort:"#7f5bc8",dessin:'<path d="M9 30c3 0 3-4 4-12s1-14 5-14c2 0 3 1 3 3" fill="none" stroke="#5e3fa6" stroke-width="2.2" stroke-linecap="round"/><path d="M20 22h9M24.5 17.5v9" stroke="#5e3fa6" stroke-width="2.2" stroke-linecap="round"/>'},
+  info:{nom:"Informatique",c:"var(--info)",fort:"#3c9a76",dessin:'<rect x="4" y="7" width="26" height="18" rx="3" fill="#fff8" stroke="#2c7a5c" stroke-width="2"/><path d="M11 13l-3 3 3 3M23 13l3 3-3 3M19 12l-4 8" stroke="#2c7a5c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'},
+  crimino:{nom:"Criminologie",c:"var(--crimino)",fort:"#93619f",dessin:'<path d="M6 7h10c1 0 1 1 1 1v20s0-1-1-1H6zM28 7H18c-1 0-1 1-1 1v20s0-1 1-1h10z" fill="#fff8" stroke="#74447f" stroke-width="2" stroke-linejoin="round"/><path d="M24 7v8l2-1.5 2 1.5V7" fill="#e889ad"/>'},
+  pause:{nom:"Pause",c:"var(--pause)",fort:"#9b7fd4"}
+};
+const ORDRE = ["chimie","typo","methodo","physique","maths","info","crimino"];
+
+const EXAMS = [
+  {m:"chimie", d:"2027-01-13T09:15", txt:"Mercredi 13 janvier, 9h15–12h45"},
+  {m:"typo", d:"2027-01-15T13:00", txt:"Vendredi 15 janvier, 13h–14h20"},
+  {m:"methodo", d:"2027-01-18T13:00", txt:"Lundi 18 janvier, 13h–14h20"},
+  {m:"physique", d:"2027-01-20T08:00", txt:"Mercredi 20 janvier, 8h–10h40"},
+  {m:"maths", d:"2027-01-22T14:15", txt:"Vendredi 22 janvier, 14h15–18h15"},
+  {m:"info", d:"2027-01-26T08:00", txt:"Mardi 26 janvier, 8h–10h40"},
+  {m:"crimino", d:"2027-01-28T08:00", txt:"Jeudi 28 janvier, 8h–10h40"}
+];
+
+const HEURES = ["10h – 12h30","14h – 16h30","17h – 18h30"];
+/* Chaque jour : [date, phase, matin, après-midi, fin de journée]. Un bloc = [matière, texte, échauffement?] */
+const T = (m,t,e)=>[m,t,e||null];
+const J = [
+ ["2026-12-29",1,T("chimie","Chapitre 5 + série 7","30 min de typo : flashcards à revoir"),T("maths","Chapitre 2 + séries 5–6"),T("crimino","Lire et annoter les chapitres 3–4")],
+ ["2026-12-30",1,T("physique","Chapitre 5 + séries 5–6","30 min de méthodo : questions ratées"),T("chimie","Chapitre 6 + série 8"),T("maths","Série 7")],
+ ["2026-12-31",1,T("maths","Chapitre 3 + séries 8–10","30 min de typo : vrai ou faux"),T("pause","Libre, c'est le Nouvel An"),T("pause","Libre")],
+ ["2027-01-01",0,T("pause","Repos"),T("pause","Repos"),T("pause","Repos")],
+ ["2027-01-02",1,T("chimie","Chapitres 7–8 + séries 9–10","30 min de méthodo : questions ratées"),T("physique","Chapitre 6 + séries 7–8"),T("crimino","Lire et annoter les chapitres 5–6")],
+ ["2027-01-03",1,T("maths","Chapitre 4 + série 11, prends le temps sur les notions","30 min de typo : flashcards à revoir"),T("info","Fiches 1–5 + séries 1–4"),T("crimino","Lire et annoter les chapitres 7–8")],
+ ["2027-01-04",1,T("chimie","Chapitres 9–10 + séries 11–12","30 min de méthodo : redessiner les schémas"),T("physique","Chapitre 7 + séries 9–10"),T("chimie","Commencer la cheat sheet")],
+ ["2027-01-05",1,T("maths","Chapitre 5 + séries 12–13","30 min de typo : chronologie"),T("info","Fiches 6–10 + séries 5–9"),T("crimino","Lire et annoter les chapitres 9–10")],
+ ["2027-01-06",2,T("chimie","Examen blanc 1 (commune + spécifique 2022)","30 min de méthodo : questions ratées"),T("physique","Chapitre 8 + séries 11–13"),T("chimie","Corriger le blanc 1")],
+ ["2027-01-07",2,T("maths","Chapitre 6 + série 14","30 min de typo : vrai ou faux"),T("info","Fiches 11–14 + séries 10–14"),T("crimino","Lire et annoter le chapitre 11")],
+ ["2027-01-08",2,T("chimie","Examen blanc 2 (commune + spécifique 2023)","30 min de méthodo : examen surprise"),T("physique","Examen blanc 1 : examen 2025, sans calculatrice"),T("chimie","Finir la cheat sheet")],
+ ["2027-01-09",2,T("maths","Examen blanc 1 : examen A25","30 min de typo : flashcards à revoir"),T("chimie","Corriger le blanc 2 + points faibles"),T("maths","Écrire le résumé manuscrit recto-verso")],
+ ["2027-01-10",2,T("chimie","Examen blanc 3 (commune + spécifique 2024)","30 min de méthodo : mes erreurs"),T("chimie","Corriger + points faibles"),T("pause","Repos")],
+ ["2027-01-11",2,T("chimie","Examen blanc 4 (commune + spécifique 2025)","30 min de méthodo : redessiner les schémas"),T("chimie","Corriger + relire la cheat sheet"),T("typo","Examen blanc 1 (1h20)")],
+ ["2027-01-12",3,T("pause","Rendez-vous"),T("chimie","Relire la cheat sheet, en douceur"),T("pause","Soirée calme")],
+ ["2027-01-13",3,T("chimie","EXAMEN DE CHIMIE, 9h15–12h45 à l'EPFL",null,true),T("typo","Examen blanc 2 si tu as l'énergie, sinon relire les fiches"),T("pause","Repos")],
+ ["2027-01-14",3,T("typo","Relire les fiches 8–13"),T("typo","Revoir les erreurs des blancs"),T("pause","Soirée calme")],
+ ["2027-01-15",3,T("typo","Dernière relecture légère"),T("typo","EXAMEN DE TYPOLOGIE, 13h–14h20",null,true),T("pause","Repos")],
+ ["2027-01-16",3,T("physique","Examen blanc 2 : examen 2026 + correction"),T("maths","Examen blanc 2 : examen A24 + correction"),T("pause","Repos")],
+ ["2027-01-17",3,T("methodo","Relire toutes les fiches + redessiner les schémas"),T("methodo","Se faire interroger"),T("pause","Soirée calme")],
+ ["2027-01-18",3,T("methodo","Dernière relecture légère"),T("methodo","EXAMEN DE MÉTHODO, 13h–14h20, puis relire les formules de physique",null,true),T("pause","Repos")],
+ ["2027-01-19",3,T("physique","Revoir les erreurs du blanc et les séries ratées"),T("physique","Relire les formules"),T("pause","Soirée calme")],
+ ["2027-01-20",3,T("physique","EXAMEN DE PHYSIQUE, 8h–10h40 à l'Amphimax",null,true),T("pause","Rendez-vous, puis repos"),T("pause","Repos")],
+ ["2027-01-21",3,T("maths","Relire le résumé manuscrit + les méthodes"),T("maths","Revoir les erreurs des blancs"),T("pause","Soirée calme")],
+ ["2027-01-22",3,T("maths","Relecture légère des méthodes"),T("maths","EXAMEN DE MATHS, 14h15–18h15",null,true),T("pause","Repos")],
+ ["2027-01-23",3,T("info","Cheat sheet + relire les fiches"),T("info","Examen blanc 1 + correction"),T("pause","Repos")],
+ ["2027-01-24",3,T("info","Examen blanc 2 + correction"),T("crimino","Relire les post-its des chapitres 1–6"),T("pause","Repos")],
+ ["2027-01-25",3,T("info","Dernière relecture légère"),T("info","Relire la cheat sheet"),T("pause","Soirée calme")],
+ ["2027-01-26",3,T("info","EXAMEN D'INFO, 8h–10h40",null,true),T("crimino","Relire les post-its des chapitres 7–11"),T("pause","Repos")],
+ ["2027-01-27",3,T("crimino","Feuilleter le livre annoté, vérifier les post-its (50 max)"),T("pause","Soirée calme"),T("pause","Repos")],
+ ["2027-01-28",3,T("crimino","EXAMEN DE CRIMINO, 8h–10h40",null,true),T("pause","Fini ! Tu as tout donné"),T("pause","Fête ça")]
+];
+J.forEach(j=>[2,3,4].forEach(i=>{ if(j[i][1].startsWith("EXAMEN DE")) j[i].push(true); }));
+const PHASES = ["Pause","Notions et séries","Examens blancs et cheat sheets","Session : relire en douceur"];
+
+const FICHES = {
+ chimie:{
+  infos:[["Quand","Mercredi 13 janvier, 9h15–12h45"],["Où","À l'EPFL, vérifie la salle et le trajet avant"],["Format","Une partie commune et une partie spécifique. Le prof a prévenu que la forme pourra être différente des tests blancs."],["Autorisé","Une cheat sheet. L'annexe donne déjà le tableau périodique et les constantes."]],
+  astuce:"Si la forme change, la matière reste la même. Pour chaque notion, demande-toi si tu saurais l'expliquer et justifier chaque étape du calcul.",
+  groupes:[["Séries",12,[1,2,3,4,5,6]],["Cheat sheet",["Commencée","Finie"],[]],["Tests blancs (commune + spécifique)",["2022","2023","2024","2025"],[]]],
+  liens:[["Fiche du chapitre 4 : thermodynamique","https://claude.ai/artifact/7ZpNBeTPS4QmG63TEXdxzH","Formules, méthodes et pièges"],["Résumé du chapitre 7 : électrochimie","https://claude.ai/artifact/DXRqxaeoW9NrnFmqYMNgjt"],["Résumé du chapitre 8 : cinétique","https://claude.ai/artifact/UjFUqN6APE3PsCjNWQuHeP"]]},
+ typo:{
+  infos:[["Quand","Vendredi 15 janvier, 13h–14h20"],["Format","QCM et vrai ou faux"],["À savoir","Les personnages par siècle, avec début, milieu ou fin, jamais la date exacte. Les molécules, cibles et réactifs, les principes fondamentaux et les 8 fonctions élémentaires."],["Pas besoin","Les noms de marque des tests, les structures chimiques, les noms des marqueurs STR."]],
+  astuce:"Pour le mot pour mot : repère les 3 ou 4 mots-clés du prof dans chaque définition. Écris-la de mémoire, compare, recommence le lendemain.",
+  groupes:[["Fiches apprises par cœur",13,[]],["Examens blancs",4,[]]],
+  liens:[["Appli de révision typologie","https://chiara818.github.io/revision-typologie/","Résumé, chronologie, 118 flashcards, 104 vrai ou faux"],["Le jeu « Affaire Reiss »","https://chiara818.github.io/revision-typologie/jeu/","Film, défis, anciens examens, schémas à compléter"]]},
+ methodo:{
+  infos:[["Quand","Lundi 18 janvier, 13h–14h20"],["Format","QCM, puis schémas et questions à développement"],["Barème","QCM : +2 si juste, −1 si faux. Schémas et développement sans points négatifs. Il faut 65 points pour avoir 4."],["Autorisé","Une calculatrice non programmable"]],
+  astuce:"Les schémas et le développement ne coûtent jamais de points : réponds toujours. Au QCM, laisse vide si tu hésites vraiment entre plusieurs réponses.",
+  groupes:[["Fiches apprises",13,[]],["Examens blancs du jeu",4,[]]],
+  liens:[["Le jeu « Affaire Sans Trace »","https://chiara818.github.io/revision-typologie/methodo/","Film, 638 défis, 15 schémas à compléter, 4 examens blancs"],["Résumé du chapitre 8 : évaluation et LR","https://claude.ai/artifact/Jh9DRG8ptBYME8NAUnBcF3"]]},
+ physique:{
+  infos:[["Quand","Mercredi 20 janvier, 8h–10h40"],["Où","Amphimax 350 ou 414, suis la répartition des places"],["Autorisé","Rien : ni documents, ni calculatrice. Prends un correcteur blanc."],["Pas au programme","L'hydrodynamique, les référentiels accélérés et l'oscillateur harmonique"]],
+  astuce:"Sans formulaire, apprends les formules de base et sache les retrouver. Fais un dessin, écris le repère, puis les équations avant les chiffres.",
+  groupes:[["Séries",13,[1,2,3,4]],["Formules sues par cœur",["Oui"],[]],["Anciens examens",["2025","2026"],[]]],
+  liens:[["Résumé avec méthodes et exemples","https://claude.ai/artifact/29QhSfiG5PXnp81xGqHJbK"],["Fiche de formules","https://claude.ai/artifact/5cL5qnxjUjzwHyWcQ2BYMV"],["3 examens blancs corrigés (style 2019)","https://claude.ai/artifact/PSgZrvUwLQeKGVkCUgkUBC"],["Résumé en une page","https://claude.ai/artifact/AV3feS3ZvrdVztgJqjMwDv"]]},
+ maths:{
+  infos:[["Quand","Vendredi 22 janvier, 14h15–18h15"],["Format","QCM, une seule bonne réponse par question"],["Barème","+3 si juste, 0 sans réponse, −1 si faux"],["Autorisé","Un résumé manuscrit recto-verso et le formulaire. Pas de calculatrice."]],
+  astuce:"Après chaque chapitre, fais les questions des anciens examens sur ce chapitre. Si tu hésites vraiment, laisse la question vide.",
+  groupes:[["Séries",14,[1,2,3,4]],["Résumé manuscrit",["Écrit"],[]],["Anciens examens",["A17","A18","A19","A20","A21","A22","A23","A24","A25"],[]],["Test intermédiaire",["Refait"],[]]],
+  liens:[["Résumé du chapitre 6 : Taylor","https://claude.ai/artifact/7bQ2QF8nnFs9FAYMzgkcP6"]]},
+ info:{
+  infos:[["Quand","Mardi 26 janvier, 8h–10h40"],["Déjà fait","Le midterm, réussi avec 4,9"],["Entraînement","4 anciens examens, de 2023 à 2026"]],
+  astuce:"Écris le code à la main comme à l'examen, puis vérifie-le dans le mode « Écris le code » de ton jeu.",
+  groupes:[["Fiches",14,[]],["Séries",14,[]],["Cheat sheet Java ↔ Python",["Finie"],[]],["Anciens examens",["2023","2024","2025","2026"],[]]],
+  liens:[["Le jeu « Affaire Null »","https://chiara818.github.io/revision-typologie/info/","640 défis, examens corrigés, 72 exercices de code"],["Résumé : algorithmes de recherche","https://claude.ai/artifact/R245gXfXSnnNFVTRmJTev1"],["Résumé : arbres spatiaux","https://claude.ai/artifact/CbFMcgp6uycNWXoJwEGY9a"]]},
+ crimino:{
+  infos:[["Quand","Jeudi 28 janvier, 8h–10h40"],["Format","100 affirmations en 10 blocs de 10, dont 50 vraies. Coche seulement les vraies."],["Barème","+1 par vraie cochée, −1 par fausse cochée, 10 points de bonus. Il faut 30 points nets pour avoir 4."],["Autorisé","Ta copie papier du Précis (4e éd.), la feuille d'errata, des dictionnaires. 50 post-its au maximum, mini-index illimités avec un seul mot."]],
+  astuce:"Une minute par affirmation, livre compris. Ne coche que ce dont tu es sûre : laisser vide ne coûte rien.",
+  groupes:[["Chapitres lus et annotés",11,[1,2]],["Post-its posés",["Oui"],[]]],
+  liens:[]}
+};
+
+/* ---------- Stockage ---------- */
+const CLE="carnet-revisions-v1";
+let S;
+try{S=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){S={}}
+S.blocs=S.blocs||{}; S.coches=S.coches||{}; S.eau=S.eau||{}; S.humeur=S.humeur||{}; S.tomates=S.tomates||{};
+if(!S.init){ ORDRE.forEach(m=>FICHES[m].groupes.forEach((g,gi)=>g[2].forEach(n=>S.coches[m+"|"+gi+"|"+n]=true))); S.init=1; }
+const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
+sauver();
+
+/* ---------- Outils ---------- */
+const $=s=>document.querySelector(s);
+const el=(t,a={},h="")=>{const e=document.createElement(t);for(const k in a){if(k==="class")e.className=a[k];else e.setAttribute(k,a[k])}if(h)e.innerHTML=h;return e};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const JOURS=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const MC=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dateDe=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const auj=iso(new Date());
+function jourIndex(){const i=J.findIndex(j=>j[0]===auj); if(i>=0) return i; return auj<J[0][0]?0:J.length-1;}
+let choisi=jourIndex();
+function toast(t){const x=$("#toast");x.textContent=t;x.classList.add("visible");clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove("visible"),2200)}
+function coeurs(x,y,n=8){ if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sym=["♥","✿","✦","♡"]; for(let i=0;i<n;i++){const c=el("span",{class:"coeur","aria-hidden":"true"},sym[i%4]);c.style.left=(x-10+Math.random()*20)+"px";c.style.top=(y-10)+"px";c.style.color=i%2?"#e889ad":"#9b7fd4";c.style.setProperty("--dx",(Math.random()*160-80)+"px");c.style.animationDelay=(i*0.05)+"s";document.body.appendChild(c);setTimeout(()=>c.remove(),1900)} }
+function danse(){const n=$("#noeud");n.classList.remove("danse");void n.offsetWidth;n.classList.add("danse")}
+const blocsActifs=j=>[2,3,4].filter(i=>J[j][i][0]!=="pause");
+const blocFait=(j,i)=>!!S.blocs[J[j][0]+"|"+i];
+const jourFini=j=>{const a=blocsActifs(j);return a.length>0&&a.every(i=>blocFait(j,i))};
+
+/* ---------- En-tête ---------- */
+function entete(){
+  const d=new Date();
+  $("#dateDuJour").textContent=JOURS[d.getDay()].replace(/^./,c=>c.toUpperCase())+" "+d.getDate()+" "+MOIS[d.getMonth()];
+  const h=d.getHours(); const salut=h<5?"Bonne nuit":h<18?"Coucou":"Bonsoir";
+  $("#salut").innerHTML=esc(salut)+" <em>"+esc(S.prenom||"toi")+"</em>";
+}
+
+/* ---------- Compte à rebours ---------- */
+function rebours(){
+  const now=new Date(); const prochain=EXAMS.find(e=>new Date(e.d).getTime()+3*3600e3>now.getTime());
+  const box=$("#rebours");
+  if(!prochain){box.innerHTML='<div class="perle"></div><div><h3>Tous tes examens sont passés</h3><p>Repose-toi, tu l\'as mérité.</p></div>';return}
+  const m=MAT[prochain.m]; const jours=Math.max(0,Math.ceil((dateDe(prochain.d.slice(0,10))-dateDe(auj))/864e5));
+  const total=Math.max(1,Math.ceil((dateDe(prochain.d.slice(0,10))-dateDe("2026-12-29"))/864e5));
+  const frac=Math.min(1,1-jours/total); const C=2*Math.PI*48;
+  const rang=EXAMS.indexOf(prochain)+1;
+  box.innerHTML=`<div class="perle"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="48" fill="#fff" stroke="#f1e7f8" stroke-width="10"/><circle cx="55" cy="55" r="48" fill="none" stroke="${m.fort}" stroke-opacity=".75" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}"/></svg><div class="chiffre"><div><b>${jours===0?"J":jours}</b><span>${jours===0?"c'est aujourd'hui":jours===1?"jour":"jours"}</span></div></div></div>
+  <div><span class="puce-matiere" style="background:${m.c}">Examen ${rang} sur 7</span><h3>${esc(m.nom)}</h3><p>${esc(prochain.txt)}</p><p class="discret">${jours===0?"Respire, tu es prête.":jours===1?"Demain : relis en douceur et dors bien.":"Avance un bloc à la fois."}</p></div>`;
+}
+
+/* ---------- Blocs ---------- */
+function carteBloc(j,i,surPlanning){
+  const b=J[j][i]; const m=MAT[b[0]]; const exam=b[3]===true; const calme=b[0]==="pause";
+  const fait=blocFait(j,i);
+  const btn=el("button",{class:"bloc"+(fait?" fait":"")+(exam?" examen":"")+(calme?" calme":""),"aria-pressed":String(fait)});
+  btn.innerHTML=`<span class="case" style="${calme?"":"border-color:"+m.fort}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+    <span><span class="heure">${HEURES[i-2]}</span> ${calme?"":`<span class="puce-matiere" style="background:${m.c};margin-left:4px">${esc(m.nom)}</span>`}
+    <span class="tache" style="display:block">${esc(b[1])}</span>${b[2]?`<span class="echauffement">D'abord : ${esc(b[2])}</span>`:""}</span>`;
+  btn.addEventListener("click",ev=>{
+    const k=J[j][0]+"|"+i; const avant=jourFini(j);
+    if(S.blocs[k]) delete S.blocs[k]; else S.blocs[k]=1; sauver();
+    if(S.blocs[k]){ danse(); const r=btn.getBoundingClientRect(); coeurs(r.left+34,r.top+20,5);
+      if(!avant&&jourFini(j)){ setTimeout(()=>{coeurs(innerWidth/2,innerHeight/2,16);toast("Journée terminée, bravo !")},250) } else toast(exam?"Examen fait, fière de toi !":"Bloc terminé"); }
+    tout();
+  });
+  return btn;
+}
+const MOTS=["Un bloc à la fois. Le reste attend sagement.","Ce que tu apprends aujourd'hui, tu le réviseras plus vite demain.","Une pause, c'est aussi du travail : ton cerveau range ce que tu viens d'apprendre.","Tu n'as pas besoin d'être parfaite, juste d'avancer.","Bois un verre d'eau, ouvre la fenêtre, puis on y retourne.","Tu as déjà fait beaucoup plus que tu ne le crois.","Lis la question deux fois, puis fais confiance à ce que tu sais.","Dormir, c'est réviser en secret.","Petit à petit, chapitre par chapitre.","Tu as le droit d'être fatiguée. Tu as aussi le droit d'être fière.","Aujourd'hui compte, même si ce n'est pas un jour parfait.","Respire. Une série, puis la suivante."];
+function vueJour(){
+  const j=jourIndex(); const d=dateDe(J[j][0]); const box=$("#blocsJour"); box.innerHTML="";
+  [2,3,4].forEach(i=>box.appendChild(carteBloc(j,i)));
+  const a=blocsActifs(j); const n=a.filter(i=>blocFait(j,i)).length;
+  $("#resumeJour").textContent=(J[j][0]===auj?"":"Le planning commence le "+d.getDate()+" "+MOIS[d.getMonth()]+". ")+(a.length?n+" bloc"+(n>1?"s":"")+" sur "+a.length+" terminé"+(n>1?"s":"")+" · "+PHASES[J[j][1]]:"Jour de repos : profite.");
+  $("#barreJour").style.width=(a.length?n/a.length*100:100)+"%";
+  $("#motDoux").textContent=MOTS[(d.getDate()+d.getMonth())%MOTS.length];
+  const g=$("#gouttes"); g.innerHTML=""; const eau=S.eau[auj]||0;
+  for(let k=0;k<8;k++){const b=el("button",{class:"goutte"+(k<eau?" pleine":""),"aria-label":"Verre "+(k+1)+(k<eau?", bu":""),"aria-pressed":String(k<eau)},'<svg viewBox="0 0 24 30"><path d="M12 2C9 8 4 13 4 19a8 8 0 0 0 16 0c0-6-5-11-8-17z"/></svg>');
+    b.addEventListener("click",()=>{S.eau[auj]=(k<eau)?k:k+1;sauver();vueJour();if(S.eau[auj]===8)toast("8 verres, parfait !")});g.appendChild(b)}
+  const h=$("#humeurs"); h.innerHTML="";
+  [["🌧️","Difficile"],["😴","Fatiguée"],["😐","Ça va"],["🙂","Bien"],["✨","Super"]].forEach(([e,l])=>{const b=el("button",{class:"humeur","aria-label":l,"aria-pressed":String(S.humeur[auj]===e),title:l},e);
+    b.addEventListener("click",()=>{S.humeur[auj]=S.humeur[auj]===e?null:e;sauver();vueJour(); if(e==="🌧️"&&S.humeur[auj])toast("Va doucement aujourd'hui, et fais une vraie pause.")});h.appendChild(b)});
+}
+
+/* ---------- Planning ---------- */
+function vuePlanning(){
+  const f=$("#frise"); f.innerHTML="";
+  J.forEach((jj,j)=>{const d=dateDe(jj[0]); const exam=[2,3,4].some(i=>jj[i][3]===true);
+    const b=el("button",{class:"jourpuce"+(exam?" exam":""),"aria-pressed":String(j===choisi),"aria-label":JOURS[d.getDay()]+" "+d.getDate()+" "+MOIS[d.getMonth()]+(exam?", jour d'examen":"")});
+    const pts=blocsActifs(j).map(i=>`<i class="${blocFait(j,i)?"ok":""}"></i>`).join("");
+    b.innerHTML=`<span>${JOURS[d.getDay()].slice(0,3)}</span><b>${d.getDate()}</b><span>${MC[d.getMonth()]}</span><div class="points">${pts}</div>`;
+    b.addEventListener("click",()=>{choisi=j;vuePlanning()}); f.appendChild(b)});
+  const cur=f.children[choisi]; if(cur) cur.scrollIntoView({inline:"center",block:"nearest"});
+  const d=dateDe(J[choisi][0]);
+  $("#phaseJour").textContent=JOURS[d.getDay()].replace(/^./,c=>c.toUpperCase())+" "+d.getDate()+" "+MOIS[d.getMonth()]+" · "+PHASES[J[choisi][1]];
+  const box=$("#blocsPlanning"); box.innerHTML=""; [2,3,4].forEach(i=>box.appendChild(carteBloc(choisi,i,true)));
+}
+
+/* ---------- Matières ---------- */
+function items(g){return typeof g[1]==="number"?Array.from({length:g[1]},(_,k)=>k+1):g[1]}
+function avancement(m){let t=0,f=0;FICHES[m].groupes.forEach((g,gi)=>items(g).forEach(n=>{t++;if(S.coches[m+"|"+gi+"|"+n])f++}));return t?f/t:0}
+function vueMatieres(){
+  const box=$("#matieres"); box.innerHTML="";
+  ORDRE.forEach(m=>{const e=EXAMS.find(x=>x.m===m); const d=dateDe(e.d.slice(0,10));
+    const b=el("button",{class:"matiere",style:"background:"+MAT[m].c});
+    b.innerHTML=`<svg class="dessin" viewBox="0 0 34 34" aria-hidden="true">${MAT[m].dessin}</svg><span><span class="quand">${JOURS[d.getDay()].slice(0,3)}. ${d.getDate()} janv.</span><br><span class="nom">${MAT[m].nom}</span></span><span class="barre" aria-label="${Math.round(avancement(m)*100)} % fait"><i style="width:${avancement(m)*100}%"></i></span>`;
+    b.addEventListener("click",()=>ouvrir(m)); box.appendChild(b)});
+}
+function ouvrir(m){
+  const F=FICHES[m], M=MAT[m]; const fi=$("#fiche");
+  $("#listeMatieres").style.display="none"; fi.classList.add("ouverte");
+  let h=`<button class="retour" id="retour">‹ Toutes les matières</button><h2 style="margin-top:10px"><span style="background:${M.c};padding:0 10px;border-radius:12px">${M.nom}</span></h2>
+  <div class="carte"><dl class="infos">${F.infos.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl></div>
+  <div class="astuce">${esc(F.astuce)}</div>`;
+  F.groupes.forEach((g,gi)=>{const it=items(g); const n=it.filter(x=>S.coches[m+"|"+gi+"|"+x]).length;
+    h+=`<div class="groupe"><h3>${esc(g[0])} <small>${n} sur ${it.length}</small></h3><div class="grille">${it.map(x=>`<button class="coche" data-k="${esc(m+"|"+gi+"|"+x)}" aria-pressed="${!!S.coches[m+"|"+gi+"|"+x]}">${esc(x)}</button>`).join("")}</div></div>`});
+  if(F.liens.length) h+=`<div class="groupe"><h3>Mes ressources</h3><div class="liens">${F.liens.map(([t,u,s])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}${s?`<span>${esc(s)}</span>`:""}</a>`).join("")}</div></div>`;
+  h+=`<div class="groupe"><h3>Dans mon planning</h3><div class="liens">${J.map((jj,j)=>[2,3,4].filter(i=>jj[i][0]===m).map(i=>({j,i}))).flat().map(({j,i})=>{const d=dateDe(J[j][0]);return `<a href="#" data-j="${j}">${JOURS[d.getDay()].slice(0,3)}. ${d.getDate()} ${MC[d.getMonth()]} · ${HEURES[i-2]}<span>${esc(J[j][i][1])}${blocFait(j,i)?" ✓":""}</span></a>`}).join("")}</div></div>`;
+  fi.innerHTML=h;
+  $("#retour").addEventListener("click",()=>{fi.classList.remove("ouverte");$("#listeMatieres").style.display="";vueMatieres()});
+  fi.querySelectorAll(".coche").forEach(b=>b.addEventListener("click",()=>{const k=b.dataset.k; if(S.coches[k]) delete S.coches[k]; else {S.coches[k]=1; danse(); const r=b.getBoundingClientRect(); coeurs(r.left+r.width/2,r.top,4);} sauver(); ouvrir(m); bilan();}));
+  fi.querySelectorAll("a[data-j]").forEach(a=>a.addEventListener("click",ev=>{ev.preventDefault();choisi=+a.dataset.j;aller("v-planning")}));
+  window.scrollTo(0,0);
+}
+
+/* ---------- Focus ---------- */
+const DUREES={travail:25,pause:5,longue:15}; let mode="travail", fin=null, reste=DUREES.travail*60, tic=null;
+function afficheChrono(){const m=Math.floor(reste/60),s=reste%60;$("#chrono").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  const C=326.7; $("#arc").style.strokeDashoffset=C*(1-reste/(DUREES[mode]*60));
+  const t=S.tomates[auj]||0; $("#tomates").innerHTML=t?Array.from({length:t},()=>"🌸").join(""):'<span class="discret">Tes séances terminées aujourd\'hui s\'affichent ici.</span>';}
+function boucle(){reste=Math.max(0,Math.round((fin-Date.now())/1000));afficheChrono();
+  if(reste===0){clearInterval(tic);tic=null;fin=null;$("#lancer").textContent="Lancer";
+    if(navigator.vibrate)navigator.vibrate([200,100,200]);
+    if(mode==="travail"){S.tomates[auj]=(S.tomates[auj]||0)+1;sauver();coeurs(innerWidth/2,innerHeight/2,14);danse();$("#etatChrono").textContent="Bravo ! Place à la pause";choisirMode("pause",true)}
+    else{$("#etatChrono").textContent="Pause finie, on reprend ?";choisirMode("travail",true)}}}
+function choisirMode(m,garder){mode=m;reste=DUREES[m]*60;if(tic){clearInterval(tic);tic=null;fin=null;$("#lancer").textContent="Lancer"}
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===m)));
+  if(!garder)$("#etatChrono").textContent=m==="travail"?"Prête quand tu l'es":"Prends soin de toi"; afficheChrono();}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>choisirMode(b.dataset.mode)));
+$("#lancer").addEventListener("click",()=>{if(tic){clearInterval(tic);tic=null;fin=null;$("#lancer").textContent="Reprendre";$("#etatChrono").textContent="En pause"}
+  else{fin=Date.now()+reste*1000;tic=setInterval(boucle,500);$("#lancer").textContent="Mettre en pause";$("#etatChrono").textContent=mode==="travail"?"Concentration":"Pause"}});
+$("#remettre").addEventListener("click",()=>choisirMode(mode));
+
+/* ---------- Bilan ---------- */
+function bilan(){
+  const actifs=J.map((_,j)=>j).filter(j=>blocsActifs(j).length); const f=actifs.filter(jourFini).length;
+  $("#joursFaits").textContent=f+" jour"+(f>1?"s":"")+" sur "+actifs.length+" entièrement terminé"+(f>1?"s":"");
+  $("#barreJours").style.width=(f/actifs.length*100)+"%";
+  $("#bilanMatieres").innerHTML=ORDRE.map(m=>{const p=Math.round(avancement(m)*100);return `<div class="ligne-bilan"><b>${MAT[m].nom}</b><div class="barre"><i style="width:${p}%;background:${MAT[m].fort}"></i></div><span>${p} %</span></div>`}).join("");
+}
+$("#prenom").value=S.prenom||"";
+$("#prenom").addEventListener("input",e=>{S.prenom=e.target.value.trim().slice(0,30);sauver();entete()});
+$("#toutEffacer").addEventListener("click",()=>{if(!confirm("Effacer toutes tes coches, verres d'eau et séances ?"))return;S={prenom:S.prenom};sauver();location.reload()});
+
+/* ---------- Navigation ---------- */
+function aller(v){document.querySelectorAll(".vue").forEach(s=>s.classList.toggle("active",s.id===v));
+  document.querySelectorAll("nav.onglets button").forEach(b=>{if(b.dataset.vue===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  tout(); window.scrollTo(0,0);}
+document.querySelectorAll("nav.onglets button").forEach(b=>b.addEventListener("click",()=>aller(b.dataset.vue)));
+
+function tout(){entete();rebours();vueJour();vuePlanning();if(!$("#fiche").classList.contains("ouverte"))vueMatieres();bilan();afficheChrono()}
+tout();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
