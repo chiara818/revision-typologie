@@ -566,7 +566,7 @@ function vueTout(){
     [2,3,4].forEach(i=>{const b=jj[i], calme=b[0]==="pause", fait=blocFait(j,i), ex=b[3]===true;
       h+=`<td class="${calme?"vide":""}${ex?" cexam":""}${fait?" cfait":""}" style="${calme?"":"--fond:"+MAT[b[0]].c+";--bord:"+MAT[b[0]].fort}">`+
         (calme?`<span class="calme">${esc(b[1])}</span>`:
-        `<button class="cellule" data-j="${j}" data-i="${i}" aria-pressed="${fait}"><span class="nm">${ex?"♥ Examen de "+esc(MAT[b[0]].nom.toLowerCase()):esc(MAT[b[0]].nom)}${fait?" ✓":""}</span>${esc(ex?b[1].split(", ").slice(1).join(", "):b[1])}${b[2]?`<span class="pre">+ ${esc(b[2])}</span>`:""}</button>`)+`</td>`});
+        `<button class="cellule" data-j="${j}" data-i="${i}" aria-pressed="${fait}"><span class="nm">${ex?"♥ Examen "+(/^[aeiouéèh]/i.test(MAT[b[0]].nom)?"d'":"de ")+esc(MAT[b[0]].nom.toLowerCase()):esc(MAT[b[0]].nom)}${fait?" ✓":""}</span>${esc(ex?b[1].split(", ").slice(1).join(", "):b[1])}${b[2]?`<span class="pre">+ ${esc(b[2])}</span>`:""}</button>`)+`</td>`});
     h+="</tr>";});
   h+="</tbody></table></div>";
   const box=$("#toutPlanning"); box.innerHTML=h;
