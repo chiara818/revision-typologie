@@ -406,7 +406,7 @@ const J = [
  ["2027-01-27",3,T("crimino","Feuilleter le livre annoté, vérifier les post-its (50 max)"),T("pause","Soirée calme"),T("pause","Repos")],
  ["2027-01-28",3,T("crimino","EXAMEN DE CRIMINO, 8h–10h40",null,true),T("pause","Fini ! Tu as tout donné"),T("pause","Fête ça")]
 ];
-J.forEach(j=>[2,3,4].forEach(i=>{ if(j[i][1].startsWith("EXAMEN DE")) j[i].push(true); }));
+J.forEach(j=>[2,3,4].forEach(i=>{ if(j[i][1].startsWith("EXAMEN D")) j[i].push(true); }));
 const PHASES = ["Pause","Notions et séries","Examens blancs et cheat sheets","Session : relire en douceur"];
 
 const FICHES = {
