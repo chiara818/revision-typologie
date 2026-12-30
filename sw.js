@@ -1,8 +1,8 @@
 /* Mise en cache de « Mes révisions » pour fonctionner hors connexion. */
-const V='revisions-v3';
-const SHELL=['./','index.html','hub.css','hub.js','data/plan.js','data/dossiers.js','play.js','data/content.js','fig.woff2','lil.woff2',
+const V='revisions-v4';
+const SHELL=['./','index.html','hub.css','hub.js','data/plan.js','data/dossiers.js','data/resumes.js','play.js','data/content.js','data/dossiers.js','play.js','data/content.js','fig.woff2','lil.woff2',
  'manifest.webmanifest','icons/icon-192.png','icons/icon-512.png',
- 'fiches.html','style.css','app.js','data/content.js'];
+ 'style.css','app.js','data/content.js'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(V).then(c=>Promise.allSettled(SHELL.map(u=>c.add(u)))).then(()=>self.skipWaiting()));
 });
