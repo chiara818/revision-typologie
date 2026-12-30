@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mot pour mot</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#fff8fb"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mot pour mot">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif&display=swap">
+<style>
+:root{--bg:#fff8fb;--ink:#43294f;--soft:#755d80;--pink:#f9d6e5;--pink2:#fdeaf2;--lil:#e2d5f7;--lil2:#f3edfc;--rose:#b8336f;--vio:#7450b5;--line:#ecdcea}
+*{box-sizing:border-box;min-width:0}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:inherit}
+:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+.wrap{max-width:1000px;margin:auto;padding:0 20px 72px}
+.btn{min-height:48px;padding:11px 24px;border-radius:99px;background:var(--vio);color:#fff;font-weight:600;text-align:center}
+.btn.p{background:var(--rose)}.btn.g{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:4px;background:#fff;border-radius:99px;padding:4px;box-shadow:inset 0 0 0 1px var(--line);max-width:100%}
+.seg button{flex:1 1 auto;min-height:44px;padding:8px 18px;border-radius:99px;font-weight:600;color:var(--soft);text-align:center}
+.seg [aria-pressed=true]{background:var(--c2);color:var(--ink)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 11px;border-radius:99px;background:var(--lil2);color:#5b3c96}
+.chip.r{background:var(--pink2);color:#9b2459}.chip.n{background:#f4eff5;color:var(--soft)}
+.bar{height:8px;border-radius:9px;background:#fff;overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--c)}
+.typo{--c:var(--vio);--c1:var(--lil2);--c2:var(--lil)}.methodo{--c:var(--rose);--c1:var(--pink2);--c2:var(--pink)}
+.small{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* accueil */
+.home{display:grid;grid-template-columns:1fr 1fr;min-height:min(600px,70vh)}
+.home button{padding:36px clamp(16px,4vw,56px);background:var(--c2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;transition:background .25s}
+.home button:hover{background:var(--c1)}.home h2{font-size:clamp(25px,6.4vw,52px)}
+.home svg{width:min(100%,250px);height:auto}.fp path{fill:none;stroke-width:6.5;stroke-linecap:round}
+.head{padding:26px 20px 22px;text-align:center}.head h1{font-size:clamp(38px,7vw,52px)}.head p{margin:8px auto 0;max-width:54ch;color:var(--soft)}
+.go{display:inline-block;margin-top:14px;padding:11px 24px;border-radius:99px;background:var(--c);color:#fff;font-weight:600}
+.how{padding-top:34px}.how h3{font-size:30px;margin-bottom:12px}.how dl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:0}.how dt{font-weight:700}.how dd{margin:4px 0 0;color:var(--soft)}
+@media(max-width:640px){.home button{padding:26px 14px}.how dl{grid-template-columns:1fr;gap:14px}.home .small{font-size:13.5px}}
+/* matière */
+.top{background:var(--c2);padding:14px 20px 26px;margin-bottom:22px}.top>div{max-width:960px;margin:auto}
+.back{min-height:44px;font-weight:600;padding:8px 0}.top h1{font-size:clamp(36px,7vw,50px);margin:2px 0 14px}
+.top .seg{background:rgba(255,255,255,.6);box-shadow:none}.top .seg [aria-pressed=true]{background:#fff}
+@media(max-width:480px){.seg button{padding:8px 11px;font-size:15px}}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin-top:18px}
+.chs button{background:var(--c1);border-radius:22px;padding:18px 20px;display:grid;gap:8px;align-content:space-between;transition:background .2s}
+.chs button:hover{background:var(--c2)}.chs h3{font-size:25px}.chs button:disabled{opacity:.55;cursor:default}
+.opt{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:500;cursor:pointer}.opt input{width:20px;height:20px;accent-color:var(--c)}
+select{font:inherit;color:inherit;min-height:44px;padding:8px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;max-width:100%}
+/* séance */
+.ses{max-width:720px;margin:auto;padding:14px 20px 90px}.ses .bar{background:var(--c2);flex:1}
+.card{background:#fff;border-radius:30px;box-shadow:0 14px 44px -20px rgba(116,80,181,.38);padding:clamp(22px,5vw,40px);margin:18px 0;min-height:300px;display:flex;flex-direction:column;gap:16px}
+.card.in{animation:in .32s ease-out}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.flip{animation:fl .3s ease-out}@keyframes fl{from{transform:perspective(900px) rotateY(-70deg);opacity:.3}}
+.q{font:400 clamp(26px,5vw,34px)/1.15 "Instrument Serif",Georgia,serif}.q b{font-weight:400}
+.ans{font-size:18px;line-height:1.6;white-space:pre-line}.ans b{font-weight:700;background:linear-gradient(transparent 62%,var(--c2) 62%)}
+.mid{margin-block:auto}.card img,.card svg{width:100%;height:auto;display:block;margin:auto;border-radius:14px}.card img{max-width:520px}
+ol.leg{margin:0;padding-left:26px;display:grid;gap:3px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.acts .one{grid-column:1/-1}
+.fld{display:grid;gap:5px}.fld label{font-weight:600}
+textarea{font:inherit;font-size:17px;color:inherit;width:100%;min-height:50px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);resize:none;overflow:hidden;display:block}
+textarea:focus{outline:0;border-color:var(--c);background:#fff}
+.res{padding:12px 16px;border-radius:16px;background:var(--lil2)}.res.x{background:var(--pink2)}.res p{margin:0}.res small{font-size:14px;color:var(--soft);display:block}
+.miss{background:var(--rose);color:#fff;border-radius:6px;padding:0 6px;font-weight:600}.extra{text-decoration:line-through;color:#9b2459}.typoo{border-bottom:2px dotted var(--rose);font-weight:600}.optt{color:#8a7494}
+.ver{font:400 32px/1.1 "Instrument Serif",Georgia,serif;margin:0}
+/* suivi */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tiles button{background:#fff;border-radius:22px;padding:16px 12px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--line)}
+.tiles b{display:block;font:400 44px/1 "Instrument Serif",Georgia,serif}.tiles [aria-pressed=true]{background:var(--c2);box-shadow:none}.tiles span{font-weight:600;font-size:15px}
+.grp{margin-top:26px}.grp h3{font-size:26px;margin-bottom:6px}
+.it{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:6px 14px;align-items:center}
+.it p{margin:0}.it .q1{font-weight:600}.it details{grid-column:1/-1;font-size:15px}.it summary{cursor:pointer;color:var(--c);font-weight:600;min-height:32px}.it .ans{font-size:15.5px}.it img,.it svg{width:100%;max-width:440px;height:auto}
+.lnk{color:var(--c);font-weight:600;min-height:44px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+.empty{background:var(--c1);border-radius:26px;padding:34px 24px;text-align:center;margin-top:20px}.empty h3{font-size:30px;margin-bottom:6px}
+#net{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:8px 16px;border-radius:99px;width:max-content;max-width:92vw}#net:empty{display:none}
+</style></head><body><main id="app"><div class="head"><h1>Mot pour mot</h1><p>Chargement de tes cartes…</p></div></main><div id="net" role="status"></div>
+<script src="data.js"></script><script src="check.js"></script><script src="app.js"></script><script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}</script></body></html>
