@@ -16,11 +16,12 @@ L'examen écrit compte **100 affirmations réparties en 10 blocs de 10**, dont *
 Bonus de 10 points pour la présence, maximum 60 points, durée 110 minutes.
 Note = points ÷ 10, arrondi au demi-point, avec l'exception 35–39 points = 3.5. Il faut **40 points** pour réussir.
 
-## Les trois modes
+## Les quatre onglets
 
 - **Examen blanc chronométré** : 100 affirmations tirées au sort (50 correctes, 50 fausses), réparties en 10 blocs avec au moins une correcte par bloc, minuteur de 110 minutes, barème et note réels, puis le détail des erreurs par chapitre.
 - **Chapitre par chapitre** : blocs de 10, correction et explication immédiates après chaque bloc.
 - **Mes erreurs** : rejoue les affirmations ratées.
+- **Mes résumés** : les cinq fiches de cours en PDF (47 pages), avec un aperçu de chacune et un bouton pour tester le chapitre juste après l'avoir relu.
 
 ## La banque
 
@@ -36,4 +37,8 @@ Pour ajouter les chapitres 6 à 11, il suffit d'ajouter des entrées à ce table
 
 ## Technique
 
-Trois fichiers, aucune dépendance, aucune connexion requise une fois la page chargée. La progression est enregistrée dans le navigateur de chaque appareil (`localStorage`, clé `crimino.v1`).
+Quelques fichiers statiques, aucune dépendance, aucune connexion requise une fois la page chargée. La progression est enregistrée dans le navigateur de chaque appareil (`localStorage`, clé `crimino.v1`).
+
+## Le style
+
+La mise en page reprend celle des fiches de révision : papier quadrillé crème, écriture Patrick Hand (`ph.woff2`, licence SIL OFL), surligneurs rose, jaune, vert, violet et cyan, filets roses et encadrés colorés. Tout est dans le `<style>` de `index.html`.

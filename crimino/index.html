@@ -2,74 +2,119 @@
 <html lang="fr"><head>
 <meta charset="utf-8">
 <title>Criminologie — s'entraîner à l'examen</title>
-<meta name="description" content="Entraînement à l'examen écrit d'introduction à la criminologie (BA1 sciences forensiques, UNIL) : 100 affirmations, barème réel, examens blancs chronométrés et révision par chapitre.">
+<meta name="description" content="Entraînement à l'examen écrit d'introduction à la criminologie (BA1 sciences forensiques, UNIL) : 202 affirmations, barème réel, examens blancs chronométrés, résumés de cours.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#4b1d5c">
+<meta name="theme-color" content="#f598c6">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Crimino">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#fbf8f2,#17151a);--ink:light-dark(#201c26,#f3eff7);--mut:light-dark(#625b6d,#b3a9bd);
---soft:light-dark(#f0ebf5,#241f2b);--line:light-dark(#dcd3e6,#39323f);
---p:#4b1d5c;--pi:#fff;--ok:#1f8a5f;--no:#d23b2c;--y:#f6c945;--card:light-dark(#fff,#201c26)}
+@font-face{font-family:PH;src:url(ph.woff2) format('woff2');font-display:swap;
+ unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:PH;src:url(ph-ext.woff2) format('woff2');font-display:swap;
+ unicode-range:U+0100-024F,U+0259,U+1E00-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{
+ --pap:#f9f6e8; --gr:#d9dcd6; --ink:#111; --mut:#6a6454;
+ --rose:#f598c6; --rose2:#cb5791; --rule:#f77fc0; --rose3:#fb8fcb;
+ --p:#fda3d3; --y:#ffdf6b; --g:#97e884; --v:#dcb9ea; --c:#93e2f3;
+ --bg:#fffdf3; --or:#ee7d0c; --ex:#8a35b8;
+ --bg:#fffdf3; --bok:#8fe87f; --bno:#f98b7f; --bc:#7fdcf0; --by:#ffdc62;
+}
 *{box-sizing:border-box;min-width:0}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
-h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
-h1{font-size:clamp(26px,6vw,38px)}h2{font-size:22px}h3{font-size:17px}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+body{
+ background-color:var(--pap);color:var(--ink);
+ background-image:linear-gradient(var(--gr) 1px,transparent 1px),linear-gradient(90deg,var(--gr) 1px,transparent 1px);
+ background-size:27px 27px;
+ font:19px/1.45 PH,'Segoe UI',system-ui,sans-serif;
+ overflow-x:clip;padding-bottom:env(safe-area-inset-bottom);-webkit-text-size-adjust:100%}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:400;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:left}
 :focus-visible{outline:3px solid #2f5bff;outline-offset:2px}
 [hidden]{display:none!important}
-.w{max-width:820px;margin:auto;padding:0 14px}
-header{background:var(--p);color:var(--pi);padding:14px 0}
-header .w{display:flex;align-items:center;gap:10px;justify-content:space-between}
-header b{font-size:17px}
-header a{color:var(--pi);text-decoration:none;font-size:14px;opacity:.9;border:1px solid #fff5;padding:5px 10px;border-radius:9px}
-main{padding:18px 0 40px}
-.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 20px;border-radius:13px;background:var(--p);color:#fff;font-weight:700;font-size:16px;width:100%;text-align:center}
-.b.l{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600}
-.b.y{background:var(--y);color:#201c26}
-.b:disabled{opacity:.45;cursor:default}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}
-.mut{color:var(--mut)}.sm{font-size:14px}.c{text-align:center}
-.grid{display:grid;gap:10px}
-.g2{grid-template-columns:1fr 1fr}
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:10px 0}
-.cd div{background:var(--soft);border-radius:11px;padding:8px 4px}
-.cd b{display:block;font-size:22px;line-height:1.1}
-.cd span{font-size:11px;color:var(--mut)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
-th{background:var(--soft);font-weight:700}
-.bar{height:9px;border-radius:7px;background:var(--soft);overflow:hidden;margin:6px 0}
-.bar i{display:block;height:100%;background:var(--p)}
-/* affirmations */
-.aff{display:flex;gap:11px;align-items:flex-start;width:100%;text-align:left;padding:12px;border-radius:13px;border:2px solid var(--line);background:var(--card);margin:9px 0;line-height:1.45}
-.aff .bx{flex:0 0 26px;height:26px;border-radius:7px;border:2px solid var(--mut);display:grid;place-items:center;font-weight:800;font-size:16px;margin-top:1px}
-.aff .n{flex:0 0 22px;color:var(--mut);font-size:13px;font-weight:700;margin-top:4px}
-.aff.on{border-color:var(--p);background:light-dark(#f4eefa,#2a2233)}
-.aff.on .bx{background:var(--p);border-color:var(--p);color:#fff}
-.aff.good{border-color:var(--ok)}.aff.bad{border-color:var(--no)}
-.fb{font-size:14px;margin:-4px 0 12px 59px;padding:9px 12px;border-radius:10px;background:var(--soft)}
-.fb b.ok{color:var(--ok)}.fb b.no{color:var(--no)}
-.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:var(--soft);color:var(--mut);margin-left:6px;vertical-align:1px}
-.bloc{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.chip{font-variant-numeric:tabular-nums;font-weight:800;background:var(--soft);padding:5px 11px;border-radius:99px;font-size:14px}
-.chip.hot{background:#fde8e5;color:#9c2217}
-.dots{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
-.dots i{width:100%;max-width:22px;height:7px;border-radius:4px;background:var(--line);flex:1}
-.dots i.d{background:var(--p)}.dots i.c{background:var(--y)}
-.score{font-size:46px;font-weight:800;line-height:1}
-.note{font-size:34px;font-weight:800;color:var(--p)}
-footer{padding:22px 0 30px;color:var(--mut);font-size:13px;text-align:center}
-@media(max-width:420px){.cd b{font-size:19px}.b{font-size:15px}}
+.w{max-width:760px;margin:auto;padding:0 13px}
+mark{border-radius:8px;padding:0 4px;color:inherit;-webkit-box-decoration-break:clone}
+.mp{background:var(--p)}.my{background:var(--y)}.mg{background:var(--g)}.mv{background:var(--v)}.mc{background:var(--c)}
+/* ---- bandeau ---- */
+header{background:var(--rose);border-bottom:4px solid var(--rose2);position:relative}
+header .w{display:flex;align-items:center;gap:9px;justify-content:space-between;padding-top:11px;padding-bottom:11px}
+header .lab{background:#fffdf5;border-radius:12px;padding:5px 14px;font-size:21px;box-shadow:0 3px 0 var(--rose2)}
+header a{color:#5c2347;text-decoration:none;font-size:16px;background:#fffdf5a8;border-radius:10px;padding:4px 10px;white-space:nowrap}
+nav{background:#fff6fb;border-bottom:3px solid var(--rule);overflow-x:auto;-webkit-overflow-scrolling:touch}
+nav .w{display:flex;gap:6px;padding-top:8px;padding-bottom:8px}
+nav button{flex:1 1 auto;text-align:center;font-size:16px;padding:3px 8px;border-radius:10px;white-space:nowrap;color:#6b2b55;border:2px solid #f0bdd7;background:#fff}
+nav button.on{background:var(--rose3);color:#111;border-color:var(--ink)}
+main{padding:14px 0 36px}
+/* ---- titres ---- */
+h1{font-size:31px;margin-bottom:4px}
+.sec{border-top:6px solid var(--rule);padding-top:8px;margin:20px 0 8px}
+.sec h2{font-size:25px;display:inline;background:linear-gradient(transparent 14%,var(--rose3) 14%,var(--rose3) 92%,transparent 92%);border-radius:10px;padding:0 9px}
+.sub{font-size:21px;border-bottom:2.4px solid var(--ink);display:inline-block;margin:10px 0 2px}
+.mut{color:var(--mut)}.sm{font-size:16px;line-height:1.35}.c{text-align:center}.mid{text-align:center}
+.o{color:var(--or)}
+.exm{color:var(--ex);font-size:15px;white-space:nowrap}
+/* ---- encadrés ---- */
+.box{border:7px solid var(--bno);border-radius:9px;background:var(--bg);padding:7px 12px;margin:12px 0}
+.box.g{border-color:var(--bok)}.box.c{border-color:var(--bc)}.box.y{border-color:var(--by)}
+/* ---- boutons ---- */
+.b{display:block;width:100%;text-align:center;background:var(--bg);border:3px solid var(--ink);border-radius:12px;
+ padding:11px 16px;font-size:21px;box-shadow:0 4px 0 #1113;margin:9px 0;min-height:52px}
+.b:active{transform:translateY(3px);box-shadow:none}
+.b.rose{background:var(--rose3)}.b.y{background:var(--y)}.b.g{background:var(--g)}.b.v{background:var(--v)}
+.b:disabled{opacity:.45;box-shadow:none;cursor:default}
+.b.ls{text-align:left;font-size:19px}
+.grid{display:grid;gap:0}.g2{grid-template-columns:1fr 1fr;gap:9px}.g2 .b{margin:0}
+/* ---- tableaux ---- */
+table{border-collapse:collapse;width:100%;margin:8px 0;background:var(--bg);font-size:18px;line-height:1.3}
+td,th{border:1.8px solid var(--ink);padding:4px 7px;text-align:left;font-weight:400;vertical-align:middle}
+th{background:var(--v)}
+/* ---- affirmations ---- */
+.aff{display:flex;gap:10px;align-items:flex-start;width:100%;background:var(--bg);
+ border:2.4px solid var(--ink);border-radius:11px;padding:10px 12px;margin:9px 0;line-height:1.4;box-shadow:0 3px 0 #1112}
+.aff .n{flex:0 0 20px;color:var(--mut);font-size:16px;padding-top:2px}
+.aff .bx{flex:0 0 27px;height:27px;border-radius:7px;border:2.4px solid var(--ink);display:grid;place-items:center;font-size:19px;background:#fff}
+.aff.on{box-shadow:0 3px 0 #cb579166}
+.aff.on .bx{background:var(--g)}
+.aff.good{border-color:#2e9e4f;box-shadow:0 3px 0 #2e9e4f55}
+.aff.bad{border-color:#e2574c;box-shadow:0 3px 0 #e2574c55}
+.aff:disabled{cursor:default}
+.fb{font-size:17px;line-height:1.38;margin:-3px 0 13px 30px;padding:8px 12px;border-radius:9px;background:var(--bg);border:3px solid var(--by)}
+.fb.ok{border-color:var(--bok)}.fb.no{border-color:var(--bno)}
+.fb .v{color:#1f7a49}.fb .x{color:#c33a2c}
+.tag{font-size:14px;color:var(--mut);white-space:nowrap}
+/* ---- barre de bloc ---- */
+.bloc{position:sticky;top:0;z-index:5;background:var(--pap);padding:9px 0 7px;border-bottom:3px solid var(--rule);
+ display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap;font-size:20px}
+.chip{background:var(--y);border:2px solid var(--ink);border-radius:9px;padding:2px 10px;font-size:17px;font-variant-numeric:tabular-nums}
+.chip.hot{background:var(--bno)}
+.dots{display:flex;gap:4px;margin:9px 0}
+.dots i{flex:1;height:9px;border-radius:5px;background:#fff;border:1.6px solid var(--ink)}
+.dots i.d{background:var(--g)}.dots i.c{background:var(--rose3)}
+.bar{height:13px;border:2px solid var(--ink);border-radius:8px;background:#fff;overflow:hidden;margin:7px 0}
+.bar i{display:block;height:100%;background:var(--g)}
+.score{font-size:56px;line-height:1}
+.note{font-size:48px;line-height:1;background:var(--y);border-radius:12px;padding:0 16px;display:inline-block}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;text-align:center;margin:11px 0}
+.cd div{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:6px 3px}
+.cd b{display:block;font-size:26px;font-weight:400;line-height:1.1}
+.cd span{font-size:13px;color:var(--mut);line-height:1.15;display:block}
+/* ---- résumés ---- */
+.pdfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0}
+.pdfs a{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:2.4px solid var(--ink);
+ border-radius:11px;overflow:hidden;box-shadow:0 4px 0 #1112}
+.pdfs a:active{transform:translateY(3px);box-shadow:none}
+.pdfs img{display:block;width:100%;border-bottom:2.4px solid var(--ink);background:#fff}
+.pdfs .t{padding:7px 9px;font-size:17px;line-height:1.25}
+.pdfs .t b{display:block;font-weight:400;background:var(--v);border-radius:7px;padding:0 6px;margin-bottom:3px}
+footer{padding:20px 0 34px;color:var(--mut);font-size:15px;text-align:center;line-height:1.4}
+@media(max-width:400px){body{font-size:18px}h1{font-size:27px}.sec h2{font-size:22px}.b{font-size:19px}.cd b{font-size:22px}}
 </style></head>
 <body>
-<header><div class="w"><b>Criminologie · examen</b><a href="../" id="home">Mes révisions</a></div></header>
+<header><div class="w"><span class="lab">Criminologie</span><a href="../planning/">Mon planning</a></div></header>
+<nav><div class="w" id="nav"></div></nav>
 <main id="v" class="w" tabindex="-1"></main>
-<footer class="w">Entraînement à l'examen écrit — Introduction à la criminologie (Aebi), BA1 sciences forensiques UNIL.<br>Tes réponses restent sur cet appareil.</footer>
+<footer class="w">Introduction à la criminologie (Prof. Aebi) — BA1 sciences forensiques, UNIL.<br>Examen écrit : jeudi 28 janvier 2027, 8h–10h40. Ta progression reste sur cet appareil.</footer>
 <script src="bank.js"></script>
 <script src="app.js"></script>
 </body></html>
