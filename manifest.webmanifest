@@ -1,12 +1,12 @@
 {
-  "name": "Révisions – Typologie des traces",
-  "short_name": "Typologie",
-  "description": "Résumés, chronologie, flashcards et vrai ou faux pour l'examen de typologie des traces.",
-  "start_url": "./#accueil",
+  "name": "Mes révisions",
+  "short_name": "Révisions",
+  "description": "Mon planning, mes 7 matières, mes fiches, mes quiz et mes examens blancs au même endroit.",
+  "start_url": "./#auj",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f6f3f8",
-  "theme_color": "#4b1d5c",
+  "background_color": "#f6f1fe",
+  "theme_color": "#f6f1fe",
   "lang": "fr",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
