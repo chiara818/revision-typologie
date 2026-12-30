@@ -48,7 +48,7 @@ const MODS={
  crimino:[
   {e:'⚖️',t:'S\'entraîner à l\'examen',s:'202 affirmations par chapitre et examens blancs au barème réel',go:'crim',k:'crimino.v1',tot:202}],
  maths:[
-  {e:'📝',t:'Ma fiche de 2 pages A4',s:'Le résumé manuscrit à recopier : tout le cours, sans ce qui est déjà dans le formulaire',u:'pdf/maths-resume-2-pages.pdf'}],
+  {e:'📝',t:'Ma fiche de 2 pages A4',s:'Le résumé manuscrit à recopier : tout le cours, sans ce qui est déjà dans le formulaire',u:'pdf/maths/a4.pdf'}],
  chimie:[],physique:[],pause:[]
 };
 const PDFS_CRIM=[[1,"Conceptions et méthodes"],[2,"Les indicateurs"],[3,"Le crime dans différentes sociétés"],[4,"Pluralisme culturel"],[5,"Facteurs démographiques"]];
@@ -278,6 +278,9 @@ function ouvrir(m){
       h+=`<a class="mod"${x.go?` data-go="${x.go}" href="#"`:` href="${x.u}" target="_blank" rel="noopener"`}><span class="em">${x.e}</span><span class="tx"><b>${esc(x.t)}</b><span>${esc(x.s)}</span>${d}</span><span class="fl">›</span></a>`;
     });
   }
+  const gr=grille(m);
+  if(gr){const n=((window.FICHIERS||{})[m]||[]).length;
+    h+=`<div class="tt" style="margin:18px 0 2px"><span class="pil r">Mes ${n} résumés</span></div>`+gr;}
   const liensDocs=(f.liens||[]).filter(l=>!/chiara818\.github\.io/.test(l[1]));
   if(liensDocs.length){
     h+=`<div class="tt" style="margin:18px 0 2px"><span class="pil">Mes résumés en ligne</span></div>`;
@@ -341,33 +344,29 @@ function vueReviser(){
 }
 
 /* ---------- onglet : fiches ---------- */
-function grille(mat,dossier){
-  const L=(window.RESUMES&&window.RESUMES[mat])||[];
+function grille(mat){
+  const L=(window.FICHIERS&&window.FICHIERS[mat])||[];
   if(!L.length)return '';
-  return `<div class="vg">`+L.map(p=>`<a href="pdf/${dossier}/${p[0]}" target="_blank" rel="noopener">
-    <img src="vig/${dossier}/${p[0].replace(/\.pdf$/,'.jpg')}" alt="" loading="lazy">
-    <span class="lg"><b>${p[1]==='★'?'Article':'Chapitre '+p[1].replace('-',' et ')}</b>${esc(p[2])}</span></a>`).join('')+`</div>`;
+  const cr=mat==='crimino';
+  const lib=n=>n==='★'?'Article':n==='∑'?'Tout':n==='✎'?'Fiche A4':'Chapitre '+String(n).replace(/^0+/,'').replace('-',' et ');
+  return `<div class="vg">`+L.map(p=>`<a href="${cr?'crimino/pdf/ch'+p[0]:'pdf/'+mat+'/'+p[0]}.pdf" target="_blank" rel="noopener">
+    <img src="${cr?'crimino/vig/ch'+p[0]:'vig/'+mat+'/'+p[0]}.jpg" alt="" loading="lazy">
+    <span class="lg"><b>${lib(p[1])}</b>${esc(p[2])}</span></a>`).join('')+`</div>`;
 }
+
 function vueFiches(){
-  let h=`<div class="card v"><div class="tt"><h2>Toutes mes fiches</h2></div>
-   <p class="sm mut" style="margin:-4px 0 0">Tes derniers résumés, par matière. Touche pour ouvrir le PDF.</p></div>`;
-  h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil r">Typologie des traces</span></div>`+grille('typo','typo');
-  h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil r">Méthodologie</span></div>`+grille('methodo','methodo');
-  h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil r">Criminologie</span></div><div class="vg">`;
-  PDFS_CRIM.forEach(p=>{h+=`<a href="crimino/pdf/ch${p[0]}.pdf" target="_blank" rel="noopener">
-    <img src="crimino/vig/ch${p[0]}.jpg" alt="" loading="lazy"><span class="lg"><b>Chapitre ${p[0]}</b>${esc(p[1])}</span></a>`});
-  h+=`</div>`;
-  h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil r">Maths</span></div>
-   <a class="mod" href="pdf/maths-resume-2-pages.pdf" target="_blank" rel="noopener"><span class="em">📝</span><span class="tx"><b>Ma fiche de 2 pages A4</b><span>Celle à recopier à la main pour l'examen</span></span><span class="fl">›</span></a>`;
-  h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil">Typologie — à lire ici</span></div>
-   <a class="mod" href="#" data-go="doc|resume"><span class="em">📔</span><span class="tx"><b>Le résumé complet</b><span>Les 13 chapitres en une fiche, dans l'app</span></span><span class="fl">›</span></a>
-   <a class="mod" href="#" data-go="doc|chrono"><span class="em">🕰</span><span class="tx"><b>La chronologie</b><span>Les personnages par siècle</span></span><span class="fl">›</span></a>`;
-  ORDRE.forEach(m=>{
-    const l=(FICHES[m].liens||[]).filter(x=>x[1].includes('claude.ai'));
-    if(!l.length)return;
-    h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil">${esc(MAT[m].nom)}</span></div>`;
-    l.forEach(x=>{h+=`<a class="mod" href="${esc(x[1])}" target="_blank" rel="noopener"><span class="em">📄</span><span class="tx"><b>${esc(x[0])}</b>${x[2]?`<span>${esc(x[2])}</span>`:''}</span><span class="fl">›</span></a>`});
+  const nb=Object.values(window.FICHIERS||{}).reduce((a,l)=>a+l.length,0);
+  let h=`<div class="card v"><div class="tt"><h2>Toutes mes fiches</h2><span class="pil">${nb}</span></div>
+   <p class="sm mut" style="margin:-4px 0 0">Mes derniers résumés, par matière. Touche une vignette pour ouvrir le PDF.</p></div>`;
+  [['typo','Typologie des traces'],['methodo','Méthodologie'],['info','Informatique'],
+   ['maths','Mathématiques I'],['physique','Physique expérimentale'],['crimino','Criminologie']].forEach(([m,n])=>{
+    const g=grille(m);if(!g)return;
+    h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil r">${esc(n)}</span></div>`+g;
   });
+  h+=`<div class="tt" style="margin:18px 0 2px"><span class="pil">Typologie — à lire ici</span></div>
+   <a class="mod" href="#" data-go="doc|resume"><span class="em">📔</span><span class="tx"><b>Le résumé complet</b><span>Les 13 chapitres en une fiche, dans l'app</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="doc|chrono"><span class="em">🕰</span><span class="tx"><b>La chronologie</b><span>Les personnages par siècle</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="doc|plan"><span class="em">🗓</span><span class="tx"><b>Mon plan de révision</b><span>Les 10 séances</span></span><span class="fl">›</span></a>`;
   V.innerHTML=h;
 }
 
@@ -446,7 +445,7 @@ function vueFichesTypo(){
    <a class="mod" href="#" data-go="doc|plan"><span class="em">🗓</span><span class="tx"><b>Mon plan de révision</b><span>Les 10 séances</span></span><span class="fl">›</span></a>
    <a class="mod" href="#" data-go="flash"><span class="em">🗂</span><span class="tx"><b>118 flashcards</b><span>Les définitions mot pour mot</span></span><span class="fl">›</span></a>
    <a class="mod" href="#" data-go="vf"><span class="em">✅</span><span class="tx"><b>104 vrai ou faux</b><span>Pour vérifier vite</span></span><span class="fl">›</span></a>
-   <div class="tt" style="margin:16px 0 2px"><span class="pil r">Mes 12 résumés en PDF</span></div>`+grille('typo','typo');
+   <div class="tt" style="margin:16px 0 2px"><span class="pil r">Mes résumés en PDF</span></div>`+grille('typo');
 }
 async function vueDoc(k){
   patiente();const w=await typo();const D=w.DOCS&&w.DOCS[k];if(!D)return raté();
