@@ -1,6 +1,6 @@
 /* Mise en cache de « Mes révisions » pour fonctionner hors connexion. */
-const V='revisions-v2';
-const SHELL=['./','index.html','hub.css','hub.js','data/plan.js','fig.woff2','lil.woff2',
+const V='revisions-v3';
+const SHELL=['./','index.html','hub.css','hub.js','data/plan.js','data/dossiers.js','play.js','data/content.js','fig.woff2','lil.woff2',
  'manifest.webmanifest','icons/icon-192.png','icons/icon-512.png',
  'fiches.html','style.css','app.js','data/content.js'];
 self.addEventListener('install',e=>{

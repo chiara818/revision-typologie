@@ -39,15 +39,14 @@ function criminoAvance(){
 /* ---------- les modules de chaque matière ---------- */
 const MODS={
  typo:[
-  {e:'📔',t:'Mes fiches de typo',s:'Résumé par chapitre, chronologie, 118 flashcards, 104 vrai ou faux et tes 10 PDF',u:'fiches.html'},
-  {e:'🔎',t:'Le jeu « Affaire Reiss »',s:'905 défis, 12 dossiers, examens blancs, schémas à compléter, FuretTok',u:'jeu/',k:'reiss',tot:905}],
+  {e:'🔎',t:'Mes 12 dossiers de typo',s:'905 défis : QCM, vrai ou faux, listes à réciter, remises en ordre, paires à relier',go:'dossiers|typo',k:'reiss',tot:905},
+  {e:'🗂',t:'Mes fiches de typo',s:'Résumé par chapitre, chronologie, 118 flashcards, 104 vrai ou faux',go:'fichestypo'}],
  methodo:[
-  {e:'🧪',t:'Le jeu « Affaire Sans Trace »',s:'550 défis, 15 schémas à compléter, 4 examens blancs, FuretTok',u:'methodo/',k:'furetmeth',tot:550}],
+  {e:'🧪',t:'Mes 12 dossiers de méthodo',s:'550 défis, leçon par dossier, questions d\'examens blancs',go:'dossiers|methodo',k:'furetmeth',tot:550}],
  info:[
-  {e:'💻',t:'Le jeu « Affaire Null »',s:'554 défis, les 4 examens 2023-2026 corrigés, 72 exercices de code',u:'info/',k:'furetcode',tot:554}],
+  {e:'💻',t:'Mes 13 dossiers d\'info',s:'554 défis, leçon par dossier, les examens 2023-2026 corrigés',go:'dossiers|info',k:'furetcode',tot:554}],
  crimino:[
-  {e:'⚖️',t:'S\'entraîner à l\'examen',s:'202 affirmations, examens blancs chronométrés au barème réel',u:'crimino/',k:'crimino.v1',tot:202},
-  {e:'📄',t:'Mes 5 résumés de criminologie',s:'Chapitres 1 à 5, 47 pages, à lire dans l\'app',u:'crimino/'}],
+  {e:'⚖️',t:'S\'entraîner à l\'examen',s:'202 affirmations par chapitre et examens blancs au barème réel',go:'crim',k:'crimino.v1',tot:202}],
  maths:[
   {e:'📝',t:'Ma fiche de 2 pages A4',s:'Le résumé manuscrit à recopier : tout le cours, sans ce qui est déjà dans le formulaire',u:'pdf/maths-resume-2-pages.pdf'}],
  chimie:[],physique:[],pause:[]
@@ -225,8 +224,7 @@ function vuePlanning(){
   let h=`<div class="card v"><div class="tt"><h2>Tout mon planning</h2>${anneau(tot?fts/tot:0,44,6)}</div>
    <div class="bar"><i style="width:${tot?fts/tot*100:0}%"></i></div>
    <p class="sm" style="margin:4px 0 0"><b>${fts}</b> blocs faits sur ${tot} · <b>${tot-fts}</b> restants${rt?` · <span style="color:var(--r4)">${rt} à rattraper</span>`:''}</p>
-   <p class="sm mut" style="margin:5px 0 0">Du 29 décembre au 28 janvier. Touche un bloc pour le cocher : ça se met aussi à jour dans ton carnet.</p>
-   <a class="mod" href="planning/" style="margin:10px 0 0"><span class="em">📓</span><span class="tx"><b>Mon carnet détaillé</b><span>La même chose, avec les humeurs et les notes du jour</span></span><span class="fl">›</span></a></div>`;
+   <p class="sm mut" style="margin:5px 0 0">Du 29 décembre au 28 janvier. Touche un bloc pour le cocher : ça se met aussi à jour dans ton carnet.</p></div>`;
   let phase=-1;
   J.forEach((j,ji)=>{
     if(j[1]!==phase){phase=j[1];h+=`<div class="tt" style="margin:18px 0 2px"><span class="pil r">${esc(PHASES[phase])}</span></div>`}
@@ -288,7 +286,7 @@ function ouvrir(m){
       let d='';
       if(x.k){const a=x.k==='crimino.v1'?criminoAvance():jeuAvance(x.k,x.tot);
         if(a)d=`<span class="pil" style="margin-top:4px;display:inline-block">${Math.round(a.mast*100)} % su · ${a.vus}/${a.tot} vues${a.err?' · '+a.err+' à revoir':''}</span>`;}
-      h+=`<a class="mod" href="${x.u}"><span class="em">${x.e}</span><span class="tx"><b>${esc(x.t)}</b><span>${esc(x.s)}</span>${d}</span><span class="fl">›</span></a>`;
+      h+=`<a class="mod"${x.go?` data-go="${x.go}" href="#"`:` href="${x.u}" target="_blank" rel="noopener"`}><span class="em">${x.e}</span><span class="tx"><b>${esc(x.t)}</b><span>${esc(x.s)}</span>${d}</span><span class="fl">›</span></a>`;
     });
   }
   const liensDocs=(f.liens||[]).filter(l=>!/chiara818\.github\.io/.test(l[1]));
@@ -317,9 +315,9 @@ function ouvrir(m){
 function vueReviser(){
   const items=[];
   ORDRE.forEach(m=>(MODS[m]||[]).forEach(x=>{if(x.k)items.push({m,x})}));
-  let tot=0,err=0,ajd=0;
+  let err=0,ajd=0;
   items.forEach(({x})=>{const a=x.k==='crimino.v1'?criminoAvance():jeuAvance(x.k,x.tot);
-    if(a){tot+=a.vus;err+=a.err;ajd+=a.auj||0}});
+    if(a){err+=a.err;ajd+=a.auj||0}});
   let h=`<div class="card r cen"><h2>Réviser maintenant</h2>
     <p class="sm mut" style="margin:5px 0 10px">Pas le temps de réfléchir à quoi faire ? Choisis juste une case.</p>
     <div class="row row2"><div class="card" style="margin:0;padding:11px"><b style="font-size:24px;color:var(--v4)">${ajd}</b><div class="xs mut">défis aujourd'hui</div></div>
@@ -327,18 +325,29 @@ function vueReviser(){
   h+=`<div class="tt" style="margin:18px 0 2px"><span class="pil r">5 minutes chrono</span></div>`;
   items.forEach(({m,x})=>{
     const a=x.k==='crimino.v1'?criminoAvance():jeuAvance(x.k,x.tot);
-    h+=`<a class="mod" href="${x.u}" style="border-left:6px solid ${MAT[m].c}"><span class="em">${x.e}</span>
-      <span class="tx"><b>${esc(MAT[m].nom)}</b><span>${a?Math.round(a.mast*100)+' % su · '+(a.err?a.err+' à reprendre':'rien à reprendre'):'jamais ouvert — on commence ?'}</span></span><span class="fl">›</span></a>`;
+    const go=m==='crimino'?'crimexp':'express|'+m;
+    h+=`<a class="mod" href="#" data-go="${go}" style="border-left:6px solid ${MAT[m].c}"><span class="em">${x.e}</span>
+      <span class="tx"><b>${esc(MAT[m].nom)}</b><span>${a?'10 défis mélangés · '+Math.round(a.mast*100)+' % su':'10 défis pour commencer'}</span></span><span class="fl">›</span></a>`;
   });
+  if(err){
+    h+=`<div class="tt" style="margin:18px 0 2px"><span class="pil">Reprendre mes erreurs</span></div>`;
+    items.forEach(({m,x})=>{
+      const a=x.k==='crimino.v1'?criminoAvance():jeuAvance(x.k,x.tot);
+      if(!a||!a.err)return;
+      h+=`<a class="mod" href="#" data-go="${m==='crimino'?'crimrates':'erreurs|'+m}" style="border-left:6px solid ${MAT[m].c}"><span class="em">🔁</span>
+        <span class="tx"><b>${esc(MAT[m].nom)}</b><span>${pluri(a.err,'défi')} à reprendre</span></span><span class="fl">›</span></a>`;
+    });
+  }
   h+=`<div class="tt" style="margin:18px 0 2px"><span class="pil">Apprendre par cœur</span></div>
-   <a class="mod" href="fiches.html#flashcards"><span class="em">🗂</span><span class="tx"><b>118 flashcards de typo</b><span>Les définitions mot pour mot</span></span><span class="fl">›</span></a>
-   <a class="mod" href="fiches.html#vf"><span class="em">✅</span><span class="tx"><b>104 vrai ou faux de typo</b><span>Pour vérifier vite</span></span><span class="fl">›</span></a>
-   <a class="mod" href="fiches.html#chronologie"><span class="em">🕰</span><span class="tx"><b>La chronologie</b><span>Les personnages par siècle</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="flash"><span class="em">🗂</span><span class="tx"><b>118 flashcards de typo</b><span>Les définitions mot pour mot</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="vf"><span class="em">✅</span><span class="tx"><b>104 vrai ou faux de typo</b><span>Pour vérifier vite</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="doc|chrono"><span class="em">🕰</span><span class="tx"><b>La chronologie</b><span>Les personnages par siècle</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="reciter"><span class="em">📜</span><span class="tx"><b>Les listes à réciter</b><span>Typo, méthodo et info mélangés</span></span><span class="fl">›</span></a>
    <div class="tt" style="margin:18px 0 2px"><span class="pil">Comme à l'examen</span></div>
-   <a class="mod" href="crimino/"><span class="em">⚖️</span><span class="tx"><b>Examen blanc de criminologie</b><span>100 affirmations, 110 minutes, barème réel</span></span><span class="fl">›</span></a>
-   <a class="mod" href="methodo/"><span class="em">🧪</span><span class="tx"><b>Examens blancs de méthodo</b><span>4 examens, points négatifs</span></span><span class="fl">›</span></a>
-   <a class="mod" href="info/"><span class="em">💻</span><span class="tx"><b>Anciens examens d'info</b><span>2023 à 2026, corrigés</span></span><span class="fl">›</span></a>
-   <a class="mod" href="jeu/"><span class="em">🔎</span><span class="tx"><b>Examens blancs de typo</b><span>Dans le jeu « Affaire Reiss »</span></span><span class="fl">›</span></a>`;
+   <a class="mod" href="#" data-go="crimexam"><span class="em">⚖️</span><span class="tx"><b>Examen blanc de criminologie</b><span>100 affirmations, 110 minutes, barème réel</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="annales|methodo"><span class="em">🧪</span><span class="tx"><b>Questions d'examens de méthodo</b><span>Les annales, dans le désordre</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="annales|info"><span class="em">💻</span><span class="tx"><b>Anciens examens d'info</b><span>2023 à 2026, corrigés</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="annales|typo"><span class="em">🔎</span><span class="tx"><b>Questions d'examens de typo</b><span>Les annales, dans le désordre</span></span><span class="fl">›</span></a>`;
   V.innerHTML=h;
 }
 
@@ -351,7 +360,7 @@ function vueFiches(){
     <img src="crimino/vig/ch${p[0]}.jpg" alt="" loading="lazy"><span class="lg"><b>Chapitre ${p[0]}</b>${esc(p[1])}</span></a>`});
   h+=`</div>`;
   h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil r">Typologie des traces</span></div>
-   <a class="mod" href="fiches.html#resume"><span class="em">📔</span><span class="tx"><b>Le résumé complet</b><span>Les 13 chapitres en une fiche</span></span><span class="fl">›</span></a>`;
+   <a class="mod" href="#" data-go="doc|resume"><span class="em">📔</span><span class="tx"><b>Le résumé complet</b><span>Les 13 chapitres en une fiche</span></span><span class="fl">›</span></a>`;
   PDFS_TYPO.forEach(p=>{h+=`<a class="mod" href="pdf/${p[0]}.pdf" target="_blank" rel="noopener"><span class="em">📄</span><span class="tx"><b>${esc(p[1])} — ${esc(p[2])}</b></span><span class="fl">›</span></a>`});
   h+=`<div class="tt" style="margin:16px 0 2px"><span class="pil r">Maths</span></div>
    <a class="mod" href="pdf/maths-resume-2-pages.pdf" target="_blank" rel="noopener"><span class="em">📝</span><span class="tx"><b>Ma fiche de 2 pages A4</b><span>Celle à recopier à la main pour l'examen</span></span><span class="fl">›</span></a>`;
@@ -364,6 +373,290 @@ function vueFiches(){
   V.innerHTML=h;
 }
 
+/* ---------- le contenu, rendu ici même ---------- */
+const btnRet=t=>`<button class="b l" data-back="1" style="width:auto;padding:8px 15px;min-height:40px;margin:0 0 10px">← ${esc(t)}</button>`;
+function patiente(t){V.innerHTML=`<div class="card cen"><p class="sm mut">${esc(t||'Un instant…')}</p></div>`}
+function raté(){V.innerHTML=btnRet('Retour')+`<div class="card cen"><p class="sm">Je n'arrive pas à charger ce contenu. Réessaie dans un instant.</p></div>`}
+const nomsDos=m=>((window.DOSSIERS&&window.DOSSIERS[m])||[]).map(x=>x[0]);
+const couleurDos=(m,i)=>{const d=(window.DOSSIERS&&window.DOSSIERS[m])||[];return d[i]?d[i][1]:MAT[m].c};
+
+async function vueDossiers(m){
+  patiente('Je charge tes dossiers…');
+  let d;try{d=await PLAY.charge(m)}catch(e){return raté()}
+  const noms=nomsDos(m);
+  let h=btnRet(MAT[m].nom);
+  const pMat=PLAY.maitrise(d.cle,d.ALL);
+  h+=`<div class="card v"><div class="tt"><h2>${esc(MAT[m].nom)}</h2>${anneau(pMat,44,6)}</div>
+   <p class="sm mut" style="margin:-2px 0 8px">${d.BANK.length} dossiers · ${d.ALL.length} défis. Chaque dossier a sa leçon.</p>
+   <button class="b" data-run="express|${m}">✨ 10 défis mélangés</button></div>`;
+  d.BANK.forEach((dd,i)=>{
+    const pool=d.ALL.filter(x=>x.d===i),ma=PLAY.maitrise(d.cle,pool);
+    h+=`<a class="mod" href="#" data-go="dossier|${m}|${i}" style="border-left:6px solid ${couleurDos(m,i)}">
+      <span class="em">${i+1}</span><span class="tx"><b>${esc(noms[i]||'Dossier '+(i+1))}</b>
+      <span>${pool.length} défis · ${Math.round(ma*100)} % su</span>
+      <span class="bar"><i style="width:${ma*100}%"></i></span></span><span class="fl">›</span></a>`;
+  });
+  V.innerHTML=h;
+}
+
+async function vueDossier(m,i){
+  i=+i;patiente();
+  let d;try{d=await PLAY.charge(m)}catch(e){return raté()}
+  const noms=nomsDos(m),pool=d.ALL.filter(x=>x.d===i),ma=PLAY.maitrise(d.cle,pool);
+  const S2=PLAY.etat(d.cle);
+  const t={};pool.forEach(x=>t[x.k]=(t[x.k]||0)+1);
+  const lib={Q:'QCM',M:'à choix multiples',V:'vrai',F:'faux',L:'listes à réciter',O:'à remettre en ordre',P:'paires à relier'};
+  const err=pool.filter(x=>S2.it[x.id]&&!S2.it[x.id][0]).length;
+  let h=btnRet('Mes dossiers');
+  h+=`<div class="card" style="border-top:6px solid ${couleurDos(m,i)}">
+   <div class="tt"><h2>${i+1}. ${esc(noms[i]||'Dossier '+(i+1))}</h2>${anneau(ma,44,6)}</div>
+   <div class="bar"><i style="width:${ma*100}%"></i></div>
+   <p class="sm mut" style="margin:6px 0 0">${pool.length} défis : ${Object.keys(t).map(k=>t[k]+' '+(lib[k]||k)).join(', ')}.</p></div>`;
+  if(d.LECON&&d.LECON[i])h+=`<a class="mod" href="#" data-go="lecon|${m}|${i}"><span class="em">📖</span><span class="tx"><b>Lire la leçon</b><span>${d.LECON[i].length} parties, avant de t'entraîner</span></span><span class="fl">›</span></a>`;
+  h+=`<a class="mod" href="#" data-run="dossier|${m}|${i}|10"><span class="em">✨</span><span class="tx"><b>S'entraîner</b><span>10 défis de ce dossier</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-run="dossier|${m}|${i}|25"><span class="em">💪</span><span class="tx"><b>Session longue</b><span>25 défis d'affilée</span></span><span class="fl">›</span></a>`;
+  if(err)h+=`<a class="mod" href="#" data-run="erreursdos|${m}|${i}"><span class="em">🔁</span><span class="tx"><b>Reprendre mes erreurs</b><span>${pluri(err,'défi')} ratés ici</span></span><span class="fl">›</span></a>`;
+  const rec=pool.filter(x=>'LO'.includes(x.k)).length;
+  if(rec)h+=`<a class="mod" href="#" data-run="reciterdos|${m}|${i}"><span class="em">📜</span><span class="tx"><b>Réciter par cœur</b><span>${pluri(rec,'liste')} et remises en ordre</span></span><span class="fl">›</span></a>`;
+  V.innerHTML=h;
+}
+
+async function vueLecon(m,i){
+  i=+i;patiente('Je charge la leçon…');
+  let d;try{d=await PLAY.charge(m)}catch(e){return raté()}
+  const L=d.LECON&&d.LECON[i];if(!L)return raté();
+  const noms=nomsDos(m);
+  let h=btnRet('Le dossier')+`<div class="card v"><h2>${i+1}. ${esc(noms[i]||'Dossier '+(i+1))}</h2>
+   <p class="sm mut" style="margin:4px 0 0">La leçon, en ${pluri(L.length,'partie')}.</p></div><div class="card lec">`;
+  L.forEach(sec=>{h+=`<h2>${esc(sec.h)}</h2>`+(sec.b||[]).map(p=>`<p>${esc(p)}</p>`).join('')});
+  h+=`</div><button class="b" data-run="dossier|${m}|${i}|10" style="margin-top:4px">✨ Maintenant, 10 défis</button>`;
+  V.innerHTML=h;
+}
+
+/* --- fiches de typo : flashcards, vrai ou faux, documents --- */
+let TYPO=null;
+async function typo(){
+  if(TYPO)return TYPO;
+  const t=await fetch('data/content.js').then(r=>r.text());
+  const w={};new Function('window',t)(w);TYPO=w;return w;
+}
+function vueFichesTypo(){
+  V.innerHTML=btnRet('Typologie')+`<div class="card v"><h2>Mes fiches de typo</h2>
+   <p class="sm mut" style="margin:4px 0 0">Tout ce que tu avais préparé, ici.</p></div>
+   <a class="mod" href="#" data-go="doc|resume"><span class="em">📔</span><span class="tx"><b>Le résumé complet</b><span>Les 13 chapitres en une fiche</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="doc|chrono"><span class="em">🕰</span><span class="tx"><b>La chronologie</b><span>Les personnages par siècle</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="doc|plan"><span class="em">🗓</span><span class="tx"><b>Mon plan de révision</b><span>Les 10 séances</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="flash"><span class="em">🗂</span><span class="tx"><b>118 flashcards</b><span>Les définitions mot pour mot</span></span><span class="fl">›</span></a>
+   <a class="mod" href="#" data-go="vf"><span class="em">✅</span><span class="tx"><b>104 vrai ou faux</b><span>Pour vérifier vite</span></span><span class="fl">›</span></a>`;
+}
+async function vueDoc(k){
+  patiente();const w=await typo();const D=w.DOCS&&w.DOCS[k];if(!D)return raté();
+  const tt={resume:'Le résumé complet',chrono:'La chronologie',plan:'Mon plan de révision'}[k]||'Document';
+  let h=btnRet('Retour')+`<div class="card v"><h2>${esc(tt)}</h2></div><div class="card lec">${D.intro||''}`;
+  (D.secs||[]).forEach(x=>{h+=`<h2>${esc(x.t)}</h2>${x.h||''}`});
+  V.innerHTML=h+'</div>';
+}
+async function vueFlash(){
+  patiente();const w=await typo();const C=w.CARDS;if(!C)return raté();
+  const o=PLAY.shuf(C);let i=0,vu=0;
+  const peint=()=>{
+    const c=o[i];
+    V.innerHTML=btnRet('Retour')+`<div class="card v cen"><h2>Flashcards de typo</h2>
+      <p class="sm mut" style="margin:4px 0 0">${i+1} / ${o.length}</p></div>
+     <div class="card cen" id="fc" style="min-height:220px;display:flex;flex-direction:column;justify-content:center;cursor:pointer">
+      <span class="pil r" style="align-self:center">${esc(c[0])}</span>
+      <p style="font:800 20px/1.35 Fig,system-ui,sans-serif;color:var(--ink);margin:12px 0 0">${esc(c[1])}</p>
+      <p class="sm mut" style="margin:14px 0 0" id="fr">Touche pour voir la définition</p></div>
+     <div class="row row2"><button class="b l" id="fp">← Précédente</button><button class="b" id="fn">Suivante →</button></div>`;
+    $('#fc').onclick=()=>{$('#fr').outerHTML=`<p class="lec" style="margin:14px 0 0;text-align:left">${esc(c[2])}</p>`};
+    $('#fn').onclick=()=>{i=(i+1)%o.length;peint()};
+    $('#fp').onclick=()=>{i=(i-1+o.length)%o.length;peint()};
+  };peint();
+}
+async function vueVF(){
+  patiente();const w=await typo();const Q=w.QUIZ;if(!Q)return raté();
+  const o=PLAY.shuf(Q).slice(0,20);let i=0,ok=0;
+  const peint=()=>{
+    if(i>=o.length){V.innerHTML=btnRet('Retour')+`<div class="card cen"><div class="jscore">${ok}<span>/${o.length}</span></div>
+      <p class="jmot">${ok===o.length?'Sans faute ✨':ok>=o.length*.7?'Joli 🌸':'Ça rentre 💜'}</p>
+      <button class="b" id="again" style="margin-top:14px">Encore 20</button></div>`;
+      $('#again').onclick=vueVF;return}
+    const q=o[i];
+    V.innerHTML=btnRet('Retour')+`<div class="card v cen"><h2>Vrai ou faux</h2><p class="sm mut" style="margin:4px 0 0">${i+1} / ${o.length} · ${ok} bonnes</p></div>
+     <div class="card"><span class="pil r">${esc(q[0])}</span><p class="jaff" style="box-shadow:none;padding:12px 0 0">${esc(q[1])}</p></div>
+     <div class="row row2"><button class="b l" data-v="0">Faux</button><button class="b" data-v="1">Vrai</button></div>
+     <div id="fb"></div>`;
+    V.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+      const bon=(b.dataset.v==='1')===!!q[2];if(bon)ok++;
+      $('#fb').innerHTML=`<div class="card" style="border-left:6px solid ${bon?'#6fcf9b':'#f2969c'}">
+        <b style="color:${bon?'#2f8f5f':'#c1455c'}">${bon?'Bravo ✨':'Non'} — c'est ${q[2]?'vrai':'faux'}.</b>
+        <p class="sm" style="margin:6px 0 10px">${esc(q[3]||'')}</p>
+        <button class="b" id="sv">Continuer</button></div>`;
+      $('#sv').onclick=()=>{i++;peint()};$('#sv').scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+  };peint();
+}
+
+/* --- criminologie --- */
+let CRIM=null;
+async function crim(){
+  if(CRIM)return CRIM;
+  const t=await fetch('crimino/bank.js').then(r=>r.text());
+  const w={};new Function('window',t)(w);w.BANK.forEach((q,i)=>q.id=i);CRIM=w;return w;
+}
+const cNote=p=>p<=12?1:p<=17?1.5:p<=22?2:p<=27?2.5:p<=32?3:p<=39?3.5:p<=42?4:p<=47?4.5:p<=52?5:p<=57?5.5:6;
+function cEtat(){const o=PLAY.lire('crimino.v1')||{};o.st=o.st||{};o.exams=o.exams||[];return o}
+function cNoter(id,ok){const S2=cEtat(),r=S2.st[id]||{o:0,x:0};ok?r.o++:r.x++;S2.st[id]=r;PLAY.ecrire('crimino.v1',S2)}
+async function vueCrim(){
+  patiente();const w=await crim();const S2=cEtat();
+  const sus=w.BANK.filter(q=>{const r=S2.st[q.id];return r&&r.o>r.x}).length;
+  const rat=w.BANK.filter(q=>{const r=S2.st[q.id];return r&&r.x>0&&r.x>=r.o}).length;
+  let h=btnRet('Criminologie')+`<div class="card v"><div class="tt"><h2>M'entraîner</h2>${anneau(sus/w.BANK.length,44,6)}</div>
+   <p class="sm mut" style="margin:-2px 0 8px">${sus} affirmations sues sur ${w.BANK.length}${rat?' · '+rat+' à revoir':''}</p>
+   <button class="b" data-run="crimexp">✨ 15 affirmations mélangées</button></div>`;
+  if(rat)h+=`<a class="mod" href="#" data-run="crimrates"><span class="em">🔁</span><span class="tx"><b>Reprendre mes erreurs</b><span>${pluri(rat,'affirmation')}</span></span><span class="fl">›</span></a>`;
+  h+=`<a class="mod" href="#" data-run="crimexam"><span class="em">⚖️</span><span class="tx"><b>Examen blanc</b><span>100 affirmations, 10 blocs, barème réel</span></span><span class="fl">›</span></a>`;
+  if(S2.exams.length){const e=S2.exams[S2.exams.length-1];
+    h+=`<div class="card"><div class="tt"><h2>Mon dernier blanc</h2><span class="pil r">${e.note}</span></div>
+     <p class="sm mut" style="margin:-2px 0 0">${e.o} justes, ${e.x} fausses cochées · ${e.pts} points</p></div>`;}
+  h+=`<div class="tt" style="margin:18px 0 2px"><span class="pil">Par chapitre</span></div>`;
+  Object.keys(w.CHAPS).forEach(c=>{
+    const qs=w.BANK.filter(q=>q.c==+c);
+    const s=qs.filter(q=>{const r=S2.st[q.id];return r&&r.o>r.x}).length;
+    h+=`<a class="mod" href="#" data-run="crimchap|${c}"><span class="em">${c}</span><span class="tx"><b>${esc(w.CHAPS[c])}</b>
+     <span>${qs.length} affirmations · ${Math.round(s/qs.length*100)} % sues</span>
+     <span class="bar"><i style="width:${s/qs.length*100}%"></i></span></span><span class="fl">›</span></a>`;
+  });
+  V.innerHTML=h;
+}
+async function crimSession(liste,titre){
+  const o=PLAY.shuf(liste);if(!o.length)return;
+  let i=0,ok=0;
+  const b=PLAY.boite();
+  const peint=()=>{
+    if(i>=o.length){
+      b.innerHTML=`<div class="jtop"><button class="jx" id="jq">×</button><div class="jbar"><i style="width:100%"></i></div></div>
+       <div class="jcorps"><div class="jfin"><div class="jscore">${ok}<span>/${o.length}</span></div>
+       <p class="jmot">${ok===o.length?'Sans faute ✨':ok>=o.length*.7?'Joli travail 🌸':'Tu sais quoi relire 💜'}</p></div></div>
+       <div class="jbas"><button class="jb" id="jf">Terminer</button></div>`;
+      b.querySelector('#jq').onclick=b.querySelector('#jf').onclick=()=>{PLAY.ferme();vueCrim()};return}
+    const q=o[i];
+    b.innerHTML=`<div class="jtop"><button class="jx" id="jq">×</button><div class="jbar"><i style="width:${i/o.length*100}%"></i></div><span class="jn">${i+1} / ${o.length}</span></div>
+     <div class="jcorps"><span class="jd">${esc(titre)} · ch. ${q.c}</span><p class="jaff">${esc(q.t)}</p></div>
+     <div class="jbas"><div class="jdeux"><button class="jb l" data-v="0">Fausse</button><button class="jb" data-v="1">Vraie</button></div></div>`;
+    b.querySelector('#jq').onclick=()=>{PLAY.ferme();vueCrim()};
+    b.querySelectorAll('[data-v]').forEach(z=>z.onclick=()=>{
+      const bon=(z.dataset.v==='1')===!!q.v;if(bon)ok++;cNoter(q.id,bon);
+      const e=b.querySelector('.jbas');e.className='jbas '+(bon?'bon':'rate');
+      e.innerHTML=`<p class="jv">${bon?'Bravo ✨':'Non'} — elle est ${q.v?'vraie':'fausse'}.</p>
+       <p class="je">${esc(q.e||'')}</p><button class="jb" id="js">${i+1>=o.length?'Voir mon résultat':'Continuer'}</button>`;
+      b.querySelector('#js').onclick=()=>{i++;peint()};
+      e.scrollIntoView({block:'nearest',behavior:'smooth'});
+    });
+    b.scrollTop=0;
+  };peint();
+}
+async function crimExamen(){
+  const w=await crim();
+  const vraies=PLAY.shuf(w.BANK.filter(q=>q.v)),fausses=PLAY.shuf(w.BANK.filter(q=>!q.v));
+  const blocs=[];
+  for(let i=0;i<10;i++){
+    const v=vraies.slice(i*5,i*5+5),f=fausses.slice(i*5,i*5+5);
+    blocs.push(PLAY.shuf([...v,...f]));
+  }
+  const cochees={};let bi=0;
+  const t0=Date.now(),LIM=110*60;
+  const b=PLAY.boite();
+  let tic=null;
+  const stop=()=>{clearInterval(tic);tic=null};
+  const peint=()=>{
+    if(bi>=10)return fin();
+    const qs=blocs[bi];
+    b.innerHTML=`<div class="jtop"><button class="jx" id="jq">×</button><div class="jbar"><i style="width:${bi/10*100}%"></i></div><span class="jn" id="chr">—</span></div>
+     <div class="jcorps"><span class="jd">Examen blanc · bloc ${bi+1} sur 10</span>
+      <p class="jh">Coche seulement les affirmations vraies. Une fausse cochée enlève un point ; laisser vide ne coûte rien.</p>
+      <div class="jop" id="jop">${qs.map((q,i)=>`<button data-i="${i}" class="${cochees[q.id]?'pris':''}">${esc(q.t)}</button>`).join('')}</div></div>
+     <div class="jbas"><button class="jb" id="jn2">${bi===9?'Terminer l\'examen':'Bloc suivant →'}</button></div>`;
+    b.querySelector('#jq').onclick=()=>{if(confirm('Abandonner l\'examen blanc ?')){stop();PLAY.ferme();vueCrim()}};
+    b.querySelector('#jop').onclick=ev=>{const z=ev.target.closest('button');if(!z)return;
+      const q=qs[+z.dataset.i];cochees[q.id]=!cochees[q.id];z.classList.toggle('pris')};
+    b.querySelector('#jn2').onclick=()=>{bi++;peint()};
+    b.scrollTop=0;
+    if(!tic)tic=setInterval(()=>{
+      const r=LIM-((Date.now()-t0)/1000|0),e=b.querySelector('#chr');
+      if(!e)return;
+      if(r<=0){stop();fin();return}
+      e.textContent=Math.floor(r/60)+':'+String(r%60).padStart(2,'0');
+    },1000);
+  };
+  const fin=()=>{
+    stop();
+    let o=0,x=0;
+    blocs.flat().forEach(q=>{if(cochees[q.id]){q.v?o++:x++;cNoter(q.id,!!q.v)}else if(q.v)cNoter(q.id,false)});
+    const pts=Math.max(0,o-x)+10,nt=cNote(pts);
+    const S2=cEtat();S2.exams.push({d:Date.now(),o,x,pts,note:nt});PLAY.ecrire('crimino.v1',S2);
+    b.innerHTML=`<div class="jtop"><button class="jx" id="jq">×</button><div class="jbar"><i style="width:100%"></i></div></div>
+     <div class="jcorps"><div class="jfin"><div class="jscore">${nt}</div>
+      <p class="jmot">${nt>=4?'C\'est réussi 🌸':'Pas encore 4, mais tu sais où creuser 💜'}</p>
+      <p class="sm mut" style="margin-top:10px">${o} vraies cochées, ${x} fausses cochées, +10 de présence = <b>${pts} points</b> sur 60.<br>Il faut 40 points pour un 4.</p></div></div>
+     <div class="jbas"><button class="jb" id="jf">Terminer</button></div>`;
+    b.querySelector('#jq').onclick=b.querySelector('#jf').onclick=()=>{PLAY.ferme();vueCrim()};
+    b.scrollTop=0;
+  };
+  peint();
+}
+
+/* --- annales --- */
+async function vueAnnales(m){
+  patiente();let d;try{d=await PLAY.charge(m)}catch(e){return raté()}
+  const pool=d.ALL.filter(x=>x.ann);
+  if(!pool.length){V.innerHTML=btnRet('Retour')+`<div class="card cen"><p class="sm">Pas d'annales enregistrées pour cette matière.</p></div>`;return}
+  const ans=[...new Set(pool.flatMap(x=>x.y||[]))].sort();
+  let h=btnRet('Retour')+`<div class="card v"><h2>Questions d'examens</h2>
+   <p class="sm mut" style="margin:4px 0 8px">${pluri(pool.length,'question')} tirée${pool.length>1?'s':''} des examens${ans.length?' '+ans.join(', '):''}.</p>
+   <button class="b" data-run="ann|${m}|10">✨ 10 questions</button></div>`;
+  ans.forEach(a=>{const n=pool.filter(x=>(x.y||[]).includes(a)).length;
+    h+=`<a class="mod" href="#" data-run="annan|${m}|${a}"><span class="em">📄</span><span class="tx"><b>Examen ${a}</b><span>${pluri(n,'question')}</span></span><span class="fl">›</span></a>`});
+  V.innerHTML=h;
+}
+
+/* --- lancement des sessions --- */
+const RUN={
+  async express(m){const d=await PLAY.charge(m);PLAY.demarre(m,d.ALL,10,nomsDos(m))},
+  async dossier(m,i,n){const d=await PLAY.charge(m);PLAY.demarre(m,d.ALL.filter(x=>x.d===+i),+n,nomsDos(m))},
+  async erreurs(m){const d=await PLAY.charge(m),S2=PLAY.etat(d.cle);
+    PLAY.demarre(m,d.ALL.filter(x=>S2.it[x.id]&&!S2.it[x.id][0]),10,nomsDos(m))},
+  async erreursdos(m,i){const d=await PLAY.charge(m),S2=PLAY.etat(d.cle);
+    PLAY.demarre(m,d.ALL.filter(x=>x.d===+i&&S2.it[x.id]&&!S2.it[x.id][0]),10,nomsDos(m))},
+  async reciterdos(m,i){const d=await PLAY.charge(m);PLAY.demarre(m,d.ALL.filter(x=>x.d===+i&&'LO'.includes(x.k)),8,nomsDos(m))},
+  async reciter(){const m=['typo','methodo','info'][Math.random()*3|0];const d=await PLAY.charge(m);
+    PLAY.demarre(m,d.ALL.filter(x=>'LO'.includes(x.k)),8,nomsDos(m))},
+  async ann(m,n){const d=await PLAY.charge(m);PLAY.demarre(m,d.ALL.filter(x=>x.ann),+n,nomsDos(m))},
+  async annan(m,a){const d=await PLAY.charge(m);PLAY.demarre(m,d.ALL.filter(x=>(x.y||[]).includes(+a)),10,nomsDos(m))},
+  async crimexp(){const w=await crim();crimSession(PLAY.shuf(w.BANK).slice(0,15),'Entraînement')},
+  async crimchap(c){const w=await crim();crimSession(w.BANK.filter(q=>q.c==+c),w.CHAPS[c])},
+  async crimrates(){const w=await crim(),S2=cEtat();
+    crimSession(w.BANK.filter(q=>{const r=S2.st[q.id];return r&&r.x>0&&r.x>=r.o}),'Mes erreurs')},
+  async crimexam(){crimExamen()}
+};
+const SOUS={dossiers:vueDossiers,dossier:vueDossier,lecon:vueLecon,fichestypo:vueFichesTypo,
+  doc:vueDoc,flash:vueFlash,vf:vueVF,crim:vueCrim,annales:vueAnnales};
+let pile=[];
+function sous(n,...a){if(!SOUS[n])return;pile.push([n,a]);SOUS[n](...a);scrollTo(0,0)}
+function retour(){pile.pop();const p=pile[pile.length-1];
+  if(p)SOUS[p[0]](...p[1]);else{const f=ONGLETS.find(x=>x[0]===courant);if(f)f[3]()}
+  scrollTo(0,0)}
+V.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g){e.preventDefault();const p=g.dataset.go.split('|');sous(p[0],...p.slice(1));return}
+  const r=e.target.closest('[data-run]');
+  if(r){e.preventDefault();const p=r.dataset.run.split('|');if(RUN[p[0]])RUN[p[0]](...p.slice(1));return}
+  const b=e.target.closest('[data-back]');
+  if(b){e.preventDefault();retour()}
+});
+window.HUB={rafraichir(){const p=pile[pile.length-1];
+  if(p)SOUS[p[0]](...p[1]);else{const f=ONGLETS.find(x=>x[0]===courant);if(f)f[3]()}}};
+
 /* ---------- navigation ---------- */
 const ONGLETS=[['auj','🎀','Aujourd\'hui',vueAuj],['plan','📅','Planning',vuePlanning],
  ['mat','📚','Matières',vueMatieres],['rev','✨','Réviser',vueReviser],['fic','📄','Fiches',vueFiches]];
@@ -373,7 +666,7 @@ function nav(){
   $('#nav').querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>aller(b.dataset.o));
 }
 function aller(o){
-  courant=o;nav();location.hash=o;
+  courant=o;pile=[];nav();location.hash=o;
   const f=ONGLETS.find(x=>x[0]===o);if(f)f[3]();
   V.focus({preventScroll:true});scrollTo(0,0);
 }
