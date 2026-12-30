@@ -86,6 +86,21 @@ h3{font-size:17px;margin:0 0 6px;font-weight:800}
 
 .mot{font-family:var(--display);font-style:italic;font-size:19px;line-height:1.35;margin:22px 4px 0;color:var(--encre)}
 
+/* À rattraper */
+.rattrapage h2{margin-top:22px}
+.manque{background:var(--papier);border:2px solid var(--rose);border-radius:var(--r-moyen);padding:12px 14px;margin-bottom:10px}
+.manque .quand{font-size:13px;font-weight:800;color:var(--rose-fonce)}
+.manque .quoi{font-weight:700;margin:2px 0 10px}
+.manque .actions{display:flex;gap:8px;flex-wrap:wrap}
+.manque .actions button{border-radius:999px;padding:8px 14px;font-weight:800;font-size:13px;cursor:pointer;border:1px solid var(--ligne);background:#fff}
+.manque .actions .ok{background:var(--rose);border-color:var(--rose);color:#fff}
+.tampon{display:inline-block;font-weight:800;font-size:12px;color:#fff;background:var(--rose-fonce);border-radius:8px;padding:2px 8px;transform:rotate(-3deg);letter-spacing:.2px}
+.bloc.pasfait{border:2px dashed var(--rose-fonce)}
+.tableau td.cpas{box-shadow:inset 0 0 0 2px var(--rose-fonce)}
+.tableau td.cpas .cellule{opacity:1}
+.tableau td.claisse{opacity:.45}
+.tableau td.claisse .cellule{text-decoration:line-through}
+
 /* Bien-être */
 .carte{background:var(--papier);border-radius:var(--r-moyen);padding:16px;border:1px solid var(--ligne)}
 .gouttes{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -136,7 +151,7 @@ h3{font-size:17px;margin:0 0 6px;font-weight:800}
 .tableau td.cexam .nm{color:var(--rose-fonce)}
 .tableau tr.auj th.c-jour{background:var(--lilas-fonce);color:#fff;border-color:var(--lilas-fonce)}
 .tableau tr.auj th.c-jour span{color:#f3eafb}
-.tableau tr.passe{opacity:.55}
+.tableau tr.passe td:not(.cpas),.tableau tr.passe th{opacity:.55}
 .tableau tr.jexam th.c-jour{border:2px solid var(--rose)}
 
 /* Matières */
@@ -228,6 +243,11 @@ nav.onglets button[aria-current="page"]{background:var(--petale);color:var(--ros
     <p class="discret" id="resumeJour"></p>
     <div class="barre" style="margin:8px 0 14px"><i id="barreJour"></i></div>
     <div class="blocs" id="blocsJour"></div>
+    <div class="rattrapage" id="rattrapage" hidden>
+      <h2>À rattraper</h2>
+      <p class="discret" id="rattrapageTexte"></p>
+      <div id="listeRattrapage"></div>
+    </div>
     <p class="mot" id="motDoux"></p>
     <div class="deux">
       <div class="carte">
@@ -451,7 +471,7 @@ const FICHES = {
 const CLE="carnet-revisions-v1";
 let S;
 try{S=JSON.parse(localStorage.getItem(CLE))||{}}catch(e){S={}}
-S.blocs=S.blocs||{}; S.coches=S.coches||{}; S.eau=S.eau||{}; S.humeur=S.humeur||{}; S.tomates=S.tomates||{};
+S.blocs=S.blocs||{}; S.laisse=S.laisse||{}; S.coches=S.coches||{}; S.eau=S.eau||{}; S.humeur=S.humeur||{}; S.tomates=S.tomates||{};
 if(!S.init){ ORDRE.forEach(m=>FICHES[m].groupes.forEach((g,gi)=>g[2].forEach(n=>S.coches[m+"|"+gi+"|"+n]=true))); S.init=1; }
 const sauver=()=>{try{localStorage.setItem(CLE,JSON.stringify(S))}catch(e){}};
 sauver();
@@ -475,6 +495,10 @@ function danse(){const n=$("#noeud");n.classList.remove("danse");void n.offsetWi
 const heureDe=(b,i)=>{if(b[3]===true){const m=b[1].match(/(\d+h\d*)–(\d+h\d*)/);if(m)return m[1]+" – "+m[2]}return HEURES[i-2]};
 const blocsActifs=j=>[2,3,4].filter(i=>J[j][i][0]!=="pause");
 const blocFait=(j,i)=>!!S.blocs[J[j][0]+"|"+i];
+const estPasse=j=>J[j][0]<auj;
+const laisse=(j,i)=>!!(S.laisse&&S.laisse[J[j][0]+"|"+i]);
+const pasFait=(j,i)=>J[j][i][0]!=="pause"&&estPasse(j)&&!blocFait(j,i)&&!laisse(j,i);
+const manques=()=>{const r=[];J.forEach((_,j)=>[2,3,4].forEach(i=>{if(pasFait(j,i))r.push([j,i])}));return r};
 const jourFini=j=>{const a=blocsActifs(j);return a.length>0&&a.every(i=>blocFait(j,i))};
 
 /* ---------- En-tête ---------- */
@@ -501,14 +525,14 @@ function rebours(){
 /* ---------- Blocs ---------- */
 function carteBloc(j,i,surPlanning){
   const b=J[j][i]; const m=MAT[b[0]]; const exam=b[3]===true; const calme=b[0]==="pause";
-  const fait=blocFait(j,i);
-  const btn=el("button",{class:"bloc"+(fait?" fait":"")+(exam?" examen":"")+(calme?" calme":""),"aria-pressed":String(fait)});
+  const fait=blocFait(j,i); const pas=pasFait(j,i);
+  const btn=el("button",{class:"bloc"+(fait?" fait":"")+(pas?" pasfait":"")+(exam?" examen":"")+(calme?" calme":""),"aria-pressed":String(fait)});
   btn.innerHTML=`<span class="case" style="${calme?"":"border-color:"+m.fort}"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
     <span><span class="heure">${heureDe(b,i)}</span> ${calme?"":`<span class="puce-matiere" style="background:${m.c};margin-left:4px">${esc(m.nom)}</span>`}
-    <span class="tache" style="display:block">${esc(b[1])}</span>${b[2]?`<span class="echauffement">D'abord : ${esc(b[2])}</span>`:""}</span>`;
+    ${pas?'<span class="tampon" style="margin-left:6px">Pas fait</span>':""}${laisse(j,i)?'<span class="tampon" style="margin-left:6px;background:var(--encre-douce)">Laissé tomber</span>':""}<span class="tache" style="display:block">${esc(b[1])}</span>${b[2]?`<span class="echauffement">D'abord : ${esc(b[2])}</span>`:""}</span>`;
   btn.addEventListener("click",ev=>{
     const k=J[j][0]+"|"+i; const avant=jourFini(j);
-    if(S.blocs[k]) delete S.blocs[k]; else S.blocs[k]=1; sauver();
+    if(S.blocs[k]) delete S.blocs[k]; else {S.blocs[k]=1; delete S.laisse[k];} sauver();
     if(S.blocs[k]){ danse(); const r=btn.getBoundingClientRect(); coeurs(r.left+34,r.top+20,5);
       if(!avant&&jourFini(j)){ setTimeout(()=>{coeurs(innerWidth/2,innerHeight/2,16);toast("Journée terminée, bravo !")},250) } else toast(exam?"Examen fait, fière de toi !":"Bloc terminé"); }
     tout();
@@ -522,6 +546,15 @@ function vueJour(){
   const a=blocsActifs(j); const n=a.filter(i=>blocFait(j,i)).length;
   $("#resumeJour").textContent=(J[j][0]===auj?"":"Le planning commence le "+d.getDate()+" "+MOIS[d.getMonth()]+". ")+(a.length?n+" bloc"+(n>1?"s":"")+" sur "+a.length+" terminé"+(n>1?"s":"")+" · "+PHASES[J[j][1]]:"Jour de repos : profite.");
   $("#barreJour").style.width=(a.length?n/a.length*100:100)+"%";
+  const ms=manques(); $("#rattrapage").hidden=!ms.length;
+  if(ms.length){$("#rattrapageTexte").textContent=ms.length+(ms.length>1?" blocs pas faits les jours passés. Fais-les quand tu as un moment libre, ou laisse tomber ce qui n'est plus utile.":" bloc pas fait un jour passé. Fais-le quand tu as un moment libre, ou laisse tomber s'il n'est plus utile.");
+    const L=$("#listeRattrapage"); L.innerHTML="";
+    ms.forEach(([mj,mi])=>{const b=J[mj][mi],dd=dateDe(J[mj][0]),k=J[mj][0]+"|"+mi;
+      const c=el("div",{class:"manque"});
+      c.innerHTML=`<span class="tampon">Pas fait</span> <span class="quand">${JOURS[dd.getDay()]} ${dd.getDate()} ${MC[dd.getMonth()]} · ${HEURES[mi-2]}</span><div class="quoi"><span class="puce-matiere" style="background:${MAT[b[0]].c};margin-right:6px">${esc(MAT[b[0]].nom)}</span>${esc(b[1])}</div><div class="actions"><button class="ok">Je l'ai rattrapé</button><button class="non">Laisser tomber</button></div>`;
+      c.querySelector(".ok").addEventListener("click",ev=>{S.blocs[k]=1;sauver();danse();coeurs(ev.clientX,ev.clientY,8);toast("Rattrapé, bravo !");tout()});
+      c.querySelector(".non").addEventListener("click",()=>{S.laisse[k]=1;sauver();toast("D'accord, on n'y pense plus");tout()});
+      L.appendChild(c);});}
   $("#motDoux").textContent=MOTS[(d.getDate()+d.getMonth())%MOTS.length];
   const g=$("#gouttes"); g.innerHTML=""; const eau=S.eau[auj]||0;
   for(let k=0;k<8;k++){const b=el("button",{class:"goutte"+(k<eau?" pleine":""),"aria-label":"Verre "+(k+1)+(k<eau?", bu":""),"aria-pressed":String(k<eau)},'<svg viewBox="0 0 24 30"><path d="M12 2C9 8 4 13 4 19a8 8 0 0 0 16 0c0-6-5-11-8-17z"/></svg>');
@@ -564,14 +597,15 @@ function vueTout(){
     const cls=[jj[0]===auj?"auj":"",jj[0]<auj?"passe":"",exam?"jexam":"",jourFini(j)?"jfini":""].join(" ");
     h+=`<tr class="${cls}"><th scope="row" class="c-jour"><span>${JOURS[d.getDay()].slice(0,3)}.</span><b>${d.getDate()}</b>${jourFini(j)?'<em aria-label="journée finie">♥</em>':""}</th>`;
     [2,3,4].forEach(i=>{const b=jj[i], calme=b[0]==="pause", fait=blocFait(j,i), ex=b[3]===true;
-      h+=`<td class="${calme?"vide":""}${ex?" cexam":""}${fait?" cfait":""}" style="${calme?"":"--fond:"+MAT[b[0]].c+";--bord:"+MAT[b[0]].fort}">`+
+      const pas=pasFait(j,i), lt=laisse(j,i)&&!fait;
+      h+=`<td class="${calme?"vide":""}${ex?" cexam":""}${fait?" cfait":""}${pas?" cpas":""}${lt?" claisse":""}" style="${calme?"":"--fond:"+MAT[b[0]].c+";--bord:"+MAT[b[0]].fort}">`+
         (calme?`<span class="calme">${esc(b[1])}</span>`:
-        `<button class="cellule" data-j="${j}" data-i="${i}" aria-pressed="${fait}"><span class="nm">${ex?"♥ Examen "+(/^[aeiouéèh]/i.test(MAT[b[0]].nom)?"d'":"de ")+esc(MAT[b[0]].nom.toLowerCase()):esc(MAT[b[0]].nom)}${fait?" ✓":""}</span>${esc(ex?b[1].split(", ").slice(1).join(", "):b[1])}${b[2]?`<span class="pre">+ ${esc(b[2])}</span>`:""}</button>`)+`</td>`});
+        `<button class="cellule" data-j="${j}" data-i="${i}" aria-pressed="${fait}">${pas?'<span class="tampon" style="font-size:10px;margin-bottom:3px">Pas fait</span>':""}<span class="nm">${ex?"♥ Examen "+(/^[aeiouéèh]/i.test(MAT[b[0]].nom)?"d'":"de ")+esc(MAT[b[0]].nom.toLowerCase()):esc(MAT[b[0]].nom)}${fait?" ✓":""}</span>${esc(ex?b[1].split(", ").slice(1).join(", "):b[1])}${b[2]?`<span class="pre">+ ${esc(b[2])}</span>`:""}</button>`)+`</td>`});
     h+="</tr>";});
   h+="</tbody></table></div>";
   const box=$("#toutPlanning"); box.innerHTML=h;
   box.querySelectorAll(".cellule").forEach(c=>c.addEventListener("click",()=>{const j=+c.dataset.j,i=+c.dataset.i,k=J[j][0]+"|"+i,avant=jourFini(j);
-    if(S.blocs[k]) delete S.blocs[k]; else {S.blocs[k]=1;danse();const r=c.getBoundingClientRect();coeurs(r.left+r.width/2,r.top+10,4);
+    if(S.blocs[k]) delete S.blocs[k]; else {S.blocs[k]=1;delete S.laisse[k];danse();const r=c.getBoundingClientRect();coeurs(r.left+r.width/2,r.top+10,4);
       if(!avant&&jourFini(j))setTimeout(()=>{coeurs(innerWidth/2,innerHeight/2,14);toast("Journée terminée, bravo !")},200);}
     sauver();const y=scrollY,g=box.querySelector(".grand"),x=g?g.scrollLeft:0;tout();scrollTo(0,y);const g2=box.querySelector(".grand");if(g2)g2.scrollLeft=x;}));
 }
@@ -626,6 +660,7 @@ function bilan(){
   const actifs=J.map((_,j)=>j).filter(j=>blocsActifs(j).length); const f=actifs.filter(jourFini).length;
   $("#joursFaits").textContent=f+" jour"+(f>1?"s":"")+" sur "+actifs.length+" entièrement terminé"+(f>1?"s":"");
   $("#barreJours").style.width=(f/actifs.length*100)+"%";
+  const nm=manques().length; $("#joursFaits").textContent+=nm?" · "+nm+" bloc"+(nm>1?"s":"")+" à rattraper":"";
   $("#bilanMatieres").innerHTML=ORDRE.map(m=>{const p=Math.round(avancement(m)*100);return `<div class="ligne-bilan"><b>${MAT[m].nom}</b><div class="barre"><i style="width:${p}%;background:${MAT[m].fort}"></i></div><span>${p} %</span></div>`}).join("");
 }
 $("#prenom").value=S.prenom||"";
