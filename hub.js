@@ -48,7 +48,7 @@ const MODS={
  crimino:[
   {e:'⚖️',t:'S\'entraîner à l\'examen',s:'202 affirmations par chapitre et examens blancs au barème réel',go:'crim',k:'crimino.v1',tot:202}],
  maths:[
-  {e:'📝',t:'Ma fiche de 2 pages A4',s:'Le résumé manuscrit à recopier : tout le cours, sans ce qui est déjà dans le formulaire',u:'pdf/maths/a4.pdf'}],
+  {e:'📝',t:'Ma fiche d’examen recto verso',s:'Une feuille A4 recto verso, à recopier à la main pour l’examen',u:'pdf/maths/a4.pdf'}],
  chimie:[],physique:[],pause:[]
 };
 const PDFS_CRIM=[[1,"Conceptions et méthodes"],[2,"Les indicateurs"],[3,"Le crime dans différentes sociétés"],[4,"Pluralisme culturel"],[5,"Facteurs démographiques"]];
