@@ -248,6 +248,11 @@ nav.onglets button[aria-current="page"]{background:var(--petale);color:var(--ros
       <p class="discret" id="rattrapageTexte"></p>
       <div id="listeRattrapage"></div>
     </div>
+    <details class="rattrapage" id="laisses" hidden>
+      <summary style="cursor:pointer;list-style:none"><h2 style="display:inline-block">Laissés tomber <span class="puce-matiere" id="nbLaisses" style="background:var(--petale);font-family:var(--texte);font-size:14px;vertical-align:middle"></span> <span class="discret" style="font-family:var(--texte);font-size:14px">voir ▾</span></h2></summary>
+      <p class="discret">Ce que tu as choisi de ne pas faire. Tu peux toujours changer d'avis.</p>
+      <div id="listeLaisses"></div>
+    </details>
     <p class="mot" id="motDoux"></p>
     <div class="deux">
       <div class="carte">
@@ -458,6 +463,15 @@ function vueJour(){
       c.querySelector(".ok").addEventListener("click",ev=>{S.blocs[k]=1;sauver();danse();coeurs(ev.clientX,ev.clientY,8);toast("Rattrapé, bravo !");tout()});
       c.querySelector(".non").addEventListener("click",()=>{S.laisse[k]=1;sauver();toast("D'accord, on n'y pense plus");tout()});
       L.appendChild(c);});}
+  const ls=[];J.forEach((_,lj)=>[2,3,4].forEach(li=>{if(laisse(lj,li)&&!blocFait(lj,li)&&J[lj][li][0]!=="pause")ls.push([lj,li])}));
+  $("#laisses").hidden=!ls.length; $("#nbLaisses").textContent=ls.length;
+  const LL=$("#listeLaisses"); LL.innerHTML="";
+  ls.forEach(([lj,li])=>{const b=J[lj][li],dd=dateDe(J[lj][0]),k=J[lj][0]+"|"+li;
+    const c=el("div",{class:"manque",style:"border-style:dashed;border-color:var(--lilas)"});
+    c.innerHTML=`<span class="tampon" style="background:var(--encre-douce)">Laissé tomber</span> <span class="quand" style="color:var(--encre-douce)">${JOURS[dd.getDay()]} ${dd.getDate()} ${MC[dd.getMonth()]} · ${HEURES[li-2]}</span><div class="quoi" style="text-decoration:line-through;text-decoration-color:var(--rose)"><span class="puce-matiere" style="background:${MAT[b[0]].c};margin-right:6px">${esc(MAT[b[0]].nom)}</span>${esc(b[1])}</div><div class="actions"><button class="ok">Je l'ai fait</button><button class="non">Remettre à rattraper</button></div>`;
+    c.querySelector(".ok").addEventListener("click",ev=>{S.blocs[k]=1;delete S.laisse[k];sauver();danse();coeurs(ev.clientX,ev.clientY,8);toast("Fait, bravo !");tout()});
+    c.querySelector(".non").addEventListener("click",()=>{delete S.laisse[k];sauver();toast("Remis dans « À rattraper »");tout()});
+    LL.appendChild(c);});
   $("#motDoux").textContent=MOTS[(d.getDate()+d.getMonth())%MOTS.length];
   const g=$("#gouttes"); g.innerHTML=""; const eau=S.eau[auj]||0;
   for(let k=0;k<8;k++){const b=el("button",{class:"goutte"+(k<eau?" pleine":""),"aria-label":"Verre "+(k+1)+(k<eau?", bu":""),"aria-pressed":String(k<eau)},'<svg viewBox="0 0 24 30"><path d="M12 2C9 8 4 13 4 19a8 8 0 0 0 16 0c0-6-5-11-8-17z"/></svg>');

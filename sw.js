@@ -1,5 +1,5 @@
 /* Mise en cache de « Mes révisions » pour fonctionner hors connexion. */
-const V='revisions-v4';
+const V='revisions-v5';
 const SHELL=['./','index.html','hub.css','hub.js','data/plan.js','data/dossiers.js','data/fiches.js','play.js','data/content.js','data/dossiers.js','play.js','data/content.js','fig.woff2','lil.woff2',
  'manifest.webmanifest','icons/icon-192.png','icons/icon-512.png',
  'style.css','app.js','data/content.js'];

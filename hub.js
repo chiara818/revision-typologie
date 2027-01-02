@@ -114,6 +114,13 @@ function retards(){
   return r;
 }
 
+function laisses(){
+  const r=[];
+  J.forEach((j,ji)=>[2,3,4].forEach(i=>{const k=j[0]+"|"+i;
+    if(S.laisse[k]&&!S.blocs[k]&&j[i][0]!=="pause")r.push({j:ji,i,k,b:j[i],d:j[0]});}));
+  return r;
+}
+
 /* ---------- entête ---------- */
 function entete(){
   $('#noeud').innerHTML=DESSIN.noeud;
@@ -162,6 +169,15 @@ function vueAuj(){
         <span class="row row2" style="margin-top:7px"><button class="b l" style="min-height:38px;font-size:13.5px" data-ok="${x.k}">Rattrapé ✓</button>
         <button class="b l" style="min-height:38px;font-size:13.5px" data-non="${x.k}">Laisser</button></span></span></div>`}).join('')+
     (rt.length>4?`<p class="xs mut cen">et ${rt.length-4} de plus…</p>`:'')+`</div>`;
+  const ls=laisses();
+  if(ls.length)h+=`<details class="card"><summary class="tt" style="cursor:pointer;list-style:none"><h2>Laissés tomber</h2><span class="pil">${ls.length} · voir ▾</span></summary>
+    <p class="sm mut" style="margin:2px 0 8px">Ce que tu as choisi de ne pas faire. Tu peux toujours changer d'avis.</p>`+
+    ls.map(x=>{const m=MAT[x.b[0]],d=new Date(x.d+'T12:00');
+      return `<div class="bloc" style="--c:${m.c};opacity:.85"><span class="co">
+        <span class="h">${JOURS[d.getDay()]} ${d.getDate()} ${MOIS[d.getMonth()].slice(0,3)}. · ${HEURES[x.i-2]}</span>
+        <span class="m">${esc(m.nom)}</span><span class="txt" style="text-decoration:line-through;text-decoration-color:var(--r4)">${esc(x.b[1])}</span>
+        <span class="row row2" style="margin-top:7px"><button class="b l" style="min-height:38px;font-size:13.5px" data-fin="${x.k}">Je l'ai fait ✓</button>
+        <button class="b l" style="min-height:38px;font-size:13.5px" data-re="${x.k}">Remettre à rattraper</button></span></span></div>`}).join('')+`</details>`;
   h+=minuteur();
   h+=`<div class="card"><div class="tt"><h2>Mon petit bilan</h2></div>
     <p class="sm mut" style="margin:-4px 0 7px">Comment tu te sens là, maintenant ?</p>
@@ -175,6 +191,8 @@ function vueAuj(){
     sauver();entete();vueAuj();});
   V.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{S.blocs[b.dataset.ok]=true;sauver();toast("Rattrapé 💪");entete();vueAuj()});
   V.querySelectorAll('[data-non]').forEach(b=>b.onclick=()=>{S.laisse[b.dataset.non]=true;sauver();toast("Laissé, et c'est très bien");vueAuj()});
+  V.querySelectorAll('[data-fin]').forEach(b=>b.onclick=()=>{S.blocs[b.dataset.fin]=true;delete S.laisse[b.dataset.fin];sauver();toast("Fait, bravo ✨");entete();vueAuj()});
+  V.querySelectorAll('[data-re]').forEach(b=>b.onclick=()=>{delete S.laisse[b.dataset.re];sauver();toast("Remis dans « À rattraper »");vueAuj()});
   V.querySelectorAll('[data-hu]').forEach(b=>b.onclick=()=>{S.humeur[auj()]=S.humeur[auj()]===b.dataset.hu?null:b.dataset.hu;sauver();vueAuj()});
   V.querySelectorAll('[data-eau]').forEach(b=>b.onclick=()=>{S.eau[auj()]=Math.max(0,(S.eau[auj()]||0)+(+b.dataset.eau));sauver();vueAuj()});
   brancherMinuteur();
